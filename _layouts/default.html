@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Backend Development – UPES 2026 | Akshat Purohit</title>
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem("backend-portal-theme");
+        document.documentElement.dataset.theme = saved || "dark";
+      } catch (_) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/theme.css' | relative_url }}">
+  <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Backend portal home">
+      <span class="brand-mark">B</span>
+      <span>BACKEND<span class="brand-subtitle">UPES · 2026</span></span>
+    </a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+      <span class="theme-icon" aria-hidden="true">☀</span>
+      <span class="theme-label">Light mode</span>
+    </button>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-content">
+      {{ content }}
+    </div>
+    <footer class="site-footer">
+      <span>Backend Development · UPES 2026</span>
+      <a href="https://github.com/Akshzzt/BACKEND">View source on GitHub ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
