@@ -1,134 +1,77 @@
-# Backend Development
+# Backend Development – UPES 2026
 
-A collection of coursework, practical experiments, assignments, and learning projects completed for the Backend Development course.
-
-## Student Details
-
-| Detail | Information |
-|---|---|
-| Name | Akshat Purohit |
-| Course | B.Tech Computer Science and Engineering |
-| Institution | UPES |
-| Semester | 5th |
-| Subject | Backend Development |
-| Repository | BACKEND |
-
-## About This Repository
-
-This repository contains my academic work and learning progress in Backend Development.
-
-It is organised into two main sections:
-
-- **LAB** – Practical experiments covering HTML, CSS, JavaScript, DOM manipulation, Node.js, Express, and backend development.
-- **Theory** – Academic assignments, application development, database concepts, and related coursework.
-
-## Repository Structure
-
-```text
-BACKEND/
-│
-├── LAB/
-│   ├── Experiment-01/
-│   ├── Experiment-02/
-│   ├── Experiment-04/
-│   ├── Experiment-05/
-│   ├── Experiment-07-08/
-│   ├── Experiment-09-10-11/
-│   ├── Experiment-15/
-│   └── CMS-Lab/
-│
-├── Theory/
-│   ├── Assignment_1_MyNotesApp/
-│   └── assignment-2-jsonb/
-│
-├── .gitignore
-└── README.md
-```
-
-## Lab Experiments
-
-The LAB section contains practical work covering the following topics:
-
-| Experiment | Work / Focus |
-|---|---|
-| Experiment 01 | Basic HTML and web page development |
-| Experiment 02 | CSS fundamentals and styling |
-| Experiment 04 | Web development practical |
-| Experiment 05 | HTML and frontend practical |
-| Experiments 07–08 | JavaScript fundamentals |
-| Experiments 09–11 | JavaScript and web development |
-| Experiment 15 | Backend development practical |
-| CMS Lab | Content Management System project |
-
-## Theory and Assignments
-
-The Theory section contains academic assignments and related projects.
-
-| Assignment | Description |
-|---|---|
-| Assignment 1 – My Notes App | Notes management application developed using HTML, CSS, and JavaScript. |
-| Assignment 2 – PostgreSQL as SQL + NoSQL: Working with JSONB | Explores PostgreSQL JSONB, semi-structured data, and SQL/NoSQL concepts. |
-
-### Assignment 1 – My Notes App
-
-A browser-based notes management application.
-
-**Concepts covered:**
-- HTML structure
-- CSS styling
-- JavaScript functionality
-- User interaction
-- Notes management
-
-### Assignment 2 – PostgreSQL as SQL + NoSQL: Working with JSONB
-
-This assignment explores PostgreSQL's JSONB functionality and its ability to store and manage semi-structured data.
-
-**Concepts covered:**
-- PostgreSQL database
-- SQL and NoSQL concepts
-- JSON and JSONB data types
-- JSONB operations and queries
-- Semi-structured data management
-
-## Technologies Used
-
-- **Frontend:** HTML5, CSS3, JavaScript
-- **Backend:** Node.js, Express.js, Python, Django
-- **Templating:** EJS
-- **Databases:** MongoDB, PostgreSQL
-- **Tools:** Visual Studio Code, Git, GitHub
-
-## Running the Work
-
-### HTML Projects
-
-1. Open the required experiment or assignment folder.
-2. Locate the `index.html` file.
-3. Open it in a web browser.
-
-### Node.js / Express Projects
-
-1. Open the project folder in VS Code.
-2. Open the terminal.
-3. Install dependencies using:
-
-```bash
-npm install
-```
-
-4. Run the appropriate application entry-point file.
-
-### Database Assignments
-
-Follow the instructions and SQL scripts provided inside the respective assignment folders.
-
-## Purpose
-
-This repository is maintained to document my learning journey, practical implementations, theory assignments, and understanding of backend development concepts throughout my B.Tech CSE program.
+**Author:** Akshat Purohit ([@Akshzzt](https://github.com/Akshzzt))  
+**SAP / Roll No:** 590014647  
+**Course:** B.Tech CSE (5th Semester) | Backend Development | UPES, Dehradun  
+**Live Portal:** [https://akshzzt.github.io/BACKEND/](https://akshzzt.github.io/BACKEND/)
 
 ---
 
-**Akshat Purohit**  
-B.Tech Computer Science and Engineering
-UPES | Backend Development
+## Repository Structure
+
+This repository holds my laboratory experiments, theory unit implementations, assignments, and projects for the Backend Development course. Every directory and documentation link is structured for direct browsing and GitHub Pages hosting.
+
+### 1. [Laboratory Experiments (`LAB/`)](LAB/)
+
+Practical implementations covering HTML5, CSS3, responsive design, JavaScript & ES6, Express.js middleware, EJS templating, REST APIs, JWT authentication, security hardening, MongoDB, PostgreSQL, Django, and real-time WebSockets.
+
+| Experiment | Title | Webpage / Docs | Core Focus |
+|---|---|---|---|
+| **Exp 01** | HTML5 Elements | [Open Webpage](LAB/Experiment-01/) | Semantic structure, forms, Canvas, SVG, native media |
+| **Exp 02** | CSS Types and Selectors | [Open Webpage](LAB/Experiment-02/) | Inline, internal, external, `@import`, and print stylesheets |
+| **Exp 03** | Responsive Web Design | [Open Webpage](LAB/Experiment-03-Responsive/) | Media queries, fluid sizing, CSS Grid, mobile-first layout |
+| **Exp 04** | Bootstrap vs Tailwind CSS | [Open Webpage](LAB/Experiment-04/) | Component-based vs utility-first CSS comparison |
+| **Exp 04B** | Express Middleware | [View Docs](LAB/Exp04-Middleware/) | Request logger, token auth guard, error handling pipeline |
+| **Exp 05** | JavaScript Fundamentals | [Open Webpage](LAB/Experiment-05/) | Arrays, objects, functions, reusable JS utility library |
+| **Exp 05B** | EJS Templating Engine | [View Docs](LAB/Exp05-EJS-Templating/) | Server-side rendering, view layouts, dynamic routing |
+| **Exp 07 & 08** | ES6 Modules & DOM Events | [Open Webpage](LAB/Experiment-07-08/) | ES6 `import`/`export`, classes, DOM event listeners |
+| **Exp 07 & 08B** | RESTful API and JWT Auth | [View Docs](LAB/Exp07-REST-API-and-Auth/) | Books CRUD API, bcrypt hashing, JSON Web Tokens |
+| **Exp 09–11** | AJAX, XML, JSON & Node HTTP | [View Docs](LAB/Experiment-09-10-11/) | Fetch API, jQuery `$.ajax`, XML `DOMParser`, Node HTTP API |
+| **Exp 09–11B** | Security, Rate Limiting & Docker | [View Docs](LAB/Exp09-11-Security-RateLimit-Deploy/) | Helmet headers, CORS policies, rate limiting, Docker |
+| **Exp 12** | Node.js, Express and EJS | [View Docs](LAB/Experiment-12-NodeJS-Express-EJS/) | Route parameters, query strings, POST body parsing |
+| **Exp 13A** | MongoDB Authentication | [View Docs](LAB/Experiment-13A-MongoDB-Auth/) | Mongoose models, session-based auth, password hashing |
+| **Exp 14** | PostgreSQL Relational Database | [View Docs](LAB/Experiment-14-PostgreSQL/) | Schema constraints, SQL CRUD, aggregations, indexing |
+| **Exp 15** | Django To-Do Application | [View Docs](LAB/Experiment-15/) | Django MTV, SQLite ORM, partial templates, unit tests |
+| **Exp 15B** | Real-time Chat with Socket.IO | [View Docs](LAB/Exp15-Realtime-Chat-SocketIO/) | WebSockets, event broadcasting, live client management |
+
+Open the full [Laboratory Experiments Index](LAB/) for setup steps and run instructions.
+
+---
+
+### 2. [Theory Unit Codes and Assignments (`Theory/`)](Theory/)
+
+Includes seven unit-wise backend implementations spanning Units 1 through 5 along with both course assignments:
+
+- **Unit 1:** [HTTP, Cookies, Sessions and REST API](Theory/Unit1-Sessions-Cookies-API/demo.html) ([Docs](Theory/Unit1-Sessions-Cookies-API/))
+- **Unit 2:** [SQL Schema, 3NF Normalization and Indexing](Theory/Unit2-SQL-Schema-Optimization/demo.html) ([Docs](Theory/Unit2-SQL-Schema-Optimization/))
+- **Unit 2:** [REST API Versioning and RBAC](Theory/Unit2-REST-Versioning-RBAC/demo.html) ([Docs](Theory/Unit2-REST-Versioning-RBAC/))
+- **Unit 3:** [Third-Party API Integration and TTL Caching](Theory/Unit3-Caching-ThirdParty-API/demo.html) ([Docs](Theory/Unit3-Caching-ThirdParty-API/))
+- **Unit 4:** [Docker, CI/CD Pipeline and Health Monitoring](Theory/Unit4-Docker-CICD-Monitoring/demo.html) ([Docs](Theory/Unit4-Docker-CICD-Monitoring/))
+- **Unit 5:** [Microservices Service Discovery and Async Events](Theory/Unit5-Microservices-Discovery/demo.html) ([Docs](Theory/Unit5-Microservices-Discovery/))
+- **Unit 5:** [Serverless FaaS and Performance Profiling](Theory/Unit5-Serverless-Profiling/demo.html) ([Docs](Theory/Unit5-Serverless-Profiling/))
+- **Assignment 1:** [My Notes App](Theory/Assignment_1_MyNotesApp/index.html)
+- **Assignment 2:** [PostgreSQL JSONB Report](Theory/assignment-2-jsonb/Assignment_2_Akshat_Purohit.md), [PostgreSQL Queries](Theory/assignment-2-jsonb/postgres_queries.sql), and [MongoDB Queries](Theory/assignment-2-jsonb/mongo_queries.js)
+
+Open the [Theory Coursework Index](Theory/) for full details across all units.
+
+---
+
+### 3. [Content Management System (`LAB/cms-lab/`)](LAB/cms-lab/)
+
+A server-side rendered blog management application built using Node.js, Express, EJS templates, and the native MongoDB driver.
+
+- `GET /`: Lists stored blog posts sorted newest-first.
+- `GET /posts/new` and `POST /posts`: Create post interface with validation and persistence.
+- `GET /posts/:id`: Detailed view querying documents via BSON `ObjectId`.
+
+Open the [CMS Project Docs](LAB/cms-lab/) for route tables and setup steps.
+
+---
+
+## Technologies Used
+
+- **Frontend:** HTML5, CSS3, Bootstrap, Tailwind CSS, JavaScript (ES6+), jQuery
+- **Backend:** Node.js, Express.js, Python, Django, Socket.IO
+- **Templating:** EJS, Django Templates
+- **Databases:** MongoDB, PostgreSQL, SQLite
+- **DevOps & Security:** Docker, Docker Compose, GitHub Actions, Helmet, CORS, Rate Limiting, JWT, bcrypt

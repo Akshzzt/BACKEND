@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 2 - Database Schema Design and Query Optimization</title>
+  <style>
+    :root { --bg: #f6f8fa; --card: #ffffff; --ink: #1f2328; --muted: #59636e; --accent: #0969da; --border: #d0d7de; --code-bg: #f0f3f6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    nav.topbar { background: #1f2328; color: #fff; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+    nav.topbar a { color: #e6edf3; text-decoration: none; font-size: 14px; padding: 4px 8px; border-radius: 4px; }
+    nav.topbar a:hover { background: #30363d; }
+    .container { max-width: 1050px; margin: 28px auto; padding: 0 20px; }
+    h1 { font-size: 26px; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); margin-bottom: 22px; font-size: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px; margin-bottom: 20px; }
+    .card h2 { font-size: 17px; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: var(--code-bg); }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    button { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500; }
+    button.secondary { background: #6e7781; }
+    pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 12px; overflow-x: auto; font-size: 13px; margin-top: 10px; }
+    .unit-nav { display: flex; justify-content: space-between; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; }
+    .unit-nav a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Backend Development Theory</strong> | Unit 2 SQL Design</div>
+    <div>
+      <a href="../../">Home</a>
+      <a href="../">Theory Index</a>
+      <a href="../Unit1-Sessions-Cookies-API/demo.html">Prev: Unit 1</a>
+      <a href="./">Unit 2 SQL Docs</a>
+      <a href="../Unit2-REST-Versioning-RBAC/demo.html">Next: Unit 2 REST</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Unit 2: Database Normalization (3NF) and Query Optimization</h1>
+    <p class="subtitle">Covers Lectures L13, L14A, L14B, L15, L16, and L17. Normalized relational schema, JOIN queries, and B-Tree index profiling.</p>
+
+    <div class="card">
+      <h2>1. 3NF Normalized Relational Tables</h2>
+      <p>Separates departments, students, courses, and enrollments to remove partial and transitive dependencies.</p>
+      <div class="btn-row">
+        <button onclick="showTable('join')">Run Multi-Table JOIN</button>
+        <button class="secondary" onclick="showTable('students')">View Students Table</button>
+        <button class="secondary" onclick="showTable('courses')">View Courses Table</button>
+      </div>
+      <div id="tableResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. EXPLAIN ANALYZE Index Benchmark Simulator</h2>
+      <p>Compare execution plan output before and after adding a B-Tree index on <code>enrollments(semester)</code>.</p>
+      <div class="btn-row">
+        <button class="secondary" onclick="showPlan('before')">Before Index (Seq Scan)</button>
+        <button onclick="showPlan('after')">After B-Tree Index (Index Scan)</button>
+      </div>
+      <pre id="planOutput">Select an execution plan above to compare query cost and timing.</pre>
+    </div>
+
+    <div class="card" id="source">
+      <h2>Source SQL: schema_and_queries.sql</h2>
+      <pre><code>CREATE TABLE departments (
+    dept_id SERIAL PRIMARY KEY,
+    dept_code VARCHAR(10) UNIQUE NOT NULL,
+    dept_name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE students (
+    student_id SERIAL PRIMARY KEY,
+    roll_no VARCHAR(20) UNIQUE NOT NULL,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    dept_id INTEGER NOT NULL REFERENCES departments(dept_id) ON DELETE RESTRICT
+);
+
+CREATE TABLE enrollments (
+    enrollment_id SERIAL PRIMARY KEY,
+    student_id INTEGER NOT NULL REFERENCES students(student_id) ON DELETE CASCADE,
+    course_id INTEGER NOT NULL REFERENCES courses(course_id) ON DELETE CASCADE,
+    semester VARCHAR(20) NOT NULL,
+    grade VARCHAR(2),
+    UNIQUE (student_id, course_id, semester)
+);
+
+CREATE INDEX idx_enrollments_semester ON enrollments(semester);
+CREATE INDEX idx_students_dept ON students(dept_id);</code></pre>
+    </div>
+
+    <div class="unit-nav">
+      <a href="../Unit1-Sessions-Cookies-API/demo.html">Previous: Unit 1 Cookies and Sessions</a>
+      <a href="../Unit2-REST-Versioning-RBAC/demo.html">Next: Unit 2 REST Versioning and RBAC</a>
+    </div>
+  </div>
+
+  <script>
+    const datasets = {
+      join: {
+        headers: ['roll_no', 'full_name', 'dept_code', 'course_code', 'title', 'grade'],
+        rows: [
+          ['590014647', 'Akshat Purohit', 'CSE', 'CS204', 'Backend Development', 'A+'],
+          ['590014647', 'Akshat Purohit', 'CSE', 'CS210', 'Database Management Systems', 'A'],
+          ['590015937', 'Ayush Yadav', 'CSE', 'CS204', 'Backend Development', 'A+'],
+          ['590018104', 'Priya Sharma', 'ECE', 'EC201', 'Digital Signal Processing', 'A+']
+        ]
+      },
+      students: {
+        headers: ['student_id', 'roll_no', 'full_name', 'email', 'dept_id'],
+        rows: [
+          [1, '590014647', 'Akshat Purohit', 'akshat@upes.ac.in', 1],
+          [2, '590015937', 'Ayush Yadav', 'ayush@upes.ac.in', 1],
+          [3, '590018104', 'Priya Sharma', 'priya@upes.ac.in', 2]
+        ]
+      },
+      courses: {
+        headers: ['course_id', 'course_code', 'title', 'credits', 'dept_id'],
+        rows: [
+          [1, 'CS204', 'Backend Development', 4, 1],
+          [2, 'CS210', 'Database Management Systems', 4, 1],
+          [3, 'EC201', 'Digital Signal Processing', 3, 2]
+        ]
+      }
+    };
+
+    function showTable(key) {
+      const ds = datasets[key];
+      const ths = ds.headers.map(h => `<th>${h}</th>`).join('');
+      const trs = ds.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+      document.getElementById('tableResult').innerHTML = `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+    }
+
+    function showPlan(mode) {
+      if (mode === 'before') {
+        document.getElementById('planOutput').textContent =
+`Seq Scan on enrollments  (cost=0.00..24.50 rows=4 width=72) (actual time=0.048..0.215 rows=4 loops=1)
+  Filter: ((semester)::text = 'Fall-2026'::text)
+  Rows Removed by Filter: 996
+Planning Time: 0.142 ms
+Execution Time: 0.264 ms`;
+      } else {
+        document.getElementById('planOutput').textContent =
+`Index Scan using idx_enrollments_semester on enrollments  (cost=0.28..8.34 rows=4 width=72) (actual time=0.015..0.021 rows=4 loops=1)
+  Index Cond: ((semester)::text = 'Fall-2026'::text)
+Planning Time: 0.118 ms
+Execution Time: 0.039 ms`;
+      }
+    }
+
+    showTable('join');
+  </script>
+</body>
+</html>
