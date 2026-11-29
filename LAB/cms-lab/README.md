@@ -73,3 +73,17 @@ Open **http://localhost:8080** in your browser. Posts are persisted in `docker-d
 
 ### Database View
 ![MongoDB Compass Collection](screenshots/04_cms_mongodb_compass.png)
+
+## Docker & Volume Persistence Previews
+
+### Docker Image Build (`docker build` & `docker images`)
+![Docker Build Output](screenshots/05_docker_build.jpg)
+
+### Running Container (`docker ps`)
+![Docker Container Running](screenshots/06_docker_ps_container.jpg)
+
+### Containerized App in Browser (`http://localhost:8080`)
+![Docker CMS Browser View](screenshots/07_docker_app_browser.png)
+
+### Persistent Data in `docker-data/posts.json`
+![Docker Volume Persistence JSON](screenshots/08_docker_data_json.png)
