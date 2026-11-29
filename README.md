@@ -75,6 +75,7 @@ Open the [CMS Project Docs](LAB/cms-lab/) for route tables, Docker instructions,
 A containerized Student Management API built with FastAPI, tested automatically with `pytest` and `requests`, and deployed through a GitHub Actions CI/CD pipeline to Docker Hub.
 
 - **Repository:** [Akshzzt/DockerAPI](https://github.com/Akshzzt/DockerAPI)
+- **Docker Hub Image:** [akshzzt/student-api](https://hub.docker.com/r/akshzzt/student-api)
 
 #### What Was Implemented
 
