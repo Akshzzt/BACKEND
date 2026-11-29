@@ -11,3 +11,6 @@ Execute the SQL script inside `psql`:
 ```bash
 psql -U postgres -d postgres -f exp14_postgresql.sql
 ```
+
+## Output Preview
+![Exp14 Output](../screenshots/exp14_output.jpg)

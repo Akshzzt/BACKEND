@@ -18,3 +18,7 @@ Run tests with:
 ```bash
 python manage.py test
 ```
+
+## Output Preview
+![Exp15 Browser Output](../screenshots/exp15_output.png)
+![Exp15 Terminal & Tests Output](../screenshots/exp15_terminal_tests.jpg)

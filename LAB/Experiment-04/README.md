@@ -11,3 +11,6 @@ Compares component-based CSS (Bootstrap) and utility-first CSS (Tailwind CSS) si
 
 ## How to Run
 Open `index.html`, `exp04-bootstrap.html`, or `exp04-tailwind.html` in any modern web browser.
+
+## Output Preview
+![Exp04 Output](../screenshots/exp04_output.png)

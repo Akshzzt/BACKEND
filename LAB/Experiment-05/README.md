@@ -11,3 +11,6 @@ Explores JavaScript arrays, objects, functions, DOM interaction, and modular scr
 
 ## How to Run
 Open `index.html` in a web browser and inspect both the page output and browser DevTools console.
+
+## Output Preview
+![Exp05 Output](../screenshots/exp05_output.png)

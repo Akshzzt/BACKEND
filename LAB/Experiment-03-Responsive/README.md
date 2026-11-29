@@ -8,3 +8,6 @@ A standalone responsive web page built with pure HTML5 and CSS3. The layout adap
 
 ## How to Run
 Open `index.html` directly in any modern web browser and resize the viewport to test responsive breakpoints.
+
+## Output Preview
+![Exp03 Output](../screenshots/exp03_output.png)

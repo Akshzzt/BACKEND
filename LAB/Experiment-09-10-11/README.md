@@ -13,3 +13,6 @@ Demonstrates asynchronous client-server communication using the Fetch API, jQuer
 node server.js
 ```
 Open **http://localhost:3000** in your browser.
+
+## Output Preview
+![Exp09-11 Output](../screenshots/exp09_10_11_output.png)

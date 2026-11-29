@@ -57,6 +57,9 @@
 ### Files
 - [`Experiment-03-Responsive/index.html`](Experiment-03-Responsive/index.html)
 
+### Output Preview
+![Exp03 Output](screenshots/exp03_output.png)
+
 ---
 
 ## Exp 04 – Bootstrap vs Tailwind CSS
@@ -65,6 +68,9 @@
 
 ### Files
 - [`Experiment-04/index.html`](Experiment-04/index.html), [`exp04-bootstrap.html`](Experiment-04/exp04-bootstrap.html), [`exp04-tailwind.html`](Experiment-04/exp04-tailwind.html)
+
+### Output Preview
+![Exp04 Output](screenshots/exp04_output.png)
 
 ---
 
@@ -75,6 +81,9 @@
 ### Files
 - [`Experiment-05/index.html`](Experiment-05/index.html), [`library.js`](Experiment-05/library.js), [`script.js`](Experiment-05/script.js), [`script2.js`](Experiment-05/script2.js)
 
+### Output Preview
+![Exp05 Output](screenshots/exp05_output.png)
+
 ---
 
 ## Exp 07 & 08 – ES6 Modules & DOM Events
@@ -84,6 +93,9 @@
 ### Files
 - [`Experiment-07-08/index.html`](Experiment-07-08/index.html), [`app.js`](Experiment-07-08/app.js), [`dom-events-demo.html`](Experiment-07-08/dom-events-demo.html), [`es6-demo.mjs`](Experiment-07-08/es6-demo.mjs), [`math.mjs`](Experiment-07-08/math.mjs)
 
+### Output Preview
+![Exp07-08 Output](screenshots/exp07_08_output.png)
+
 ---
 
 ## Exp 09–11 – AJAX, XML, JSON & Node HTTP Server
@@ -92,6 +104,9 @@
 
 ### Files
 - [`Experiment-09-10-11/server.js`](Experiment-09-10-11/server.js), [`index.html`](Experiment-09-10-11/index.html), [`students.json`](Experiment-09-10-11/students.json), [`courses.json`](Experiment-09-10-11/courses.json), [`students.xml`](Experiment-09-10-11/students.xml)
+
+### Output Preview
+![Exp09-11 Output](screenshots/exp09_10_11_output.png)
 
 ---
 
@@ -148,6 +163,9 @@ The service listens on **http://localhost:4000**.
 psql -U postgres -d postgres -f Experiment-14-PostgreSQL/exp14_postgresql.sql
 ```
 
+### Output Preview
+![Exp14 Output](screenshots/exp14_output.jpg)
+
 ---
 
 ## Exp 15 – Django To-Do Application
@@ -165,6 +183,10 @@ python manage.py runserver
 # Run unit tests:
 python manage.py test
 ```
+
+### Output Preview
+![Exp15 Browser Output](screenshots/exp15_output.png)
+![Exp15 Terminal & Tests Output](screenshots/exp15_terminal_tests.jpg)
 
 ---
 

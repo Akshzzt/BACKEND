@@ -14,3 +14,6 @@ Demonstrates modern JavaScript (ES6+) features including `import`/`export` modul
 ```bash
 node es6-demo.mjs
 ```
+
+## Output Preview
+![Exp07-08 Output](../screenshots/exp07_08_output.png)
