@@ -3,7 +3,8 @@
 **Student:** Akshat Purohit ([@Akshzzt](https://github.com/Akshzzt))  
 **SAP / Roll No:** 590014647  
 **Institution:** UPES, Dehradun  
-**Course Reference:** [UPES SoCS Backend Development Lab Manual](https://upessocs.github.io/#dir=/Lectures/Backend%20Development/Lab/&file=list.txt)
+**Course Reference:** [UPES SoCS Backend Development Lab Manual](https://upessocs.github.io/#dir=/Lectures/Backend%20Development/Lab/&file=list.txt)  
+**Final Report:** [Backend Development — Final Laboratory Report](LAB_FINAL_REPORT.md)
 
 ---
 

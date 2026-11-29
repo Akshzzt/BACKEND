@@ -29,7 +29,7 @@ Practical implementations aligned with the UPES SoCS Backend Development Lab Man
 | **Exp 14** | PostgreSQL Relational Database | [View Docs](LAB/Experiment-14-PostgreSQL/) | Schema constraints, SQL CRUD, aggregations, indexing |
 | **Exp 15** | Django To-Do Application | [View Docs](LAB/Experiment-15/) | Django MTV, SQLite ORM, partial templates, unit tests |
 
-Open the full [Laboratory Experiments Index](LAB/) for setup steps, descriptions, and output previews.
+Open the full [Laboratory Experiments Index](LAB/) or read the consolidated [Lab Final Report](LAB/LAB_FINAL_REPORT.md) for detailed explanations, run steps, and output previews.
 
 ---
 
