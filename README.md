@@ -13,7 +13,7 @@ This repository holds my laboratory experiments, theory unit implementations, as
 
 ### 1. [Laboratory Experiments (`LAB/`)](LAB/)
 
-Practical implementations covering HTML5, CSS3, responsive design, JavaScript & ES6, Express.js middleware, EJS templating, REST APIs, JWT authentication, security hardening, MongoDB, PostgreSQL, Django, and real-time WebSockets.
+Practical implementations aligned with the UPES SoCS Backend Development Lab Manual, covering HTML5, CSS3, responsive design, Bootstrap & Tailwind CSS, JavaScript & ES6, AJAX/XML/JSON & jQuery, Node.js, Express, EJS templating, MongoDB authentication, PostgreSQL, Django, and a containerized CMS.
 
 | Experiment | Title | Webpage / Docs | Core Focus |
 |---|---|---|---|
@@ -21,18 +21,13 @@ Practical implementations covering HTML5, CSS3, responsive design, JavaScript & 
 | **Exp 02** | CSS Types and Selectors | [Open Webpage](LAB/Experiment-02/) | Inline, internal, external, `@import`, and print stylesheets |
 | **Exp 03** | Responsive Web Design | [Open Webpage](LAB/Experiment-03-Responsive/) | Media queries, fluid sizing, CSS Grid, mobile-first layout |
 | **Exp 04** | Bootstrap vs Tailwind CSS | [Open Webpage](LAB/Experiment-04/) | Component-based vs utility-first CSS comparison |
-| **Exp 04B** | Express Middleware | [View Docs](LAB/Exp04-Middleware/) | Request logger, token auth guard, error handling pipeline |
 | **Exp 05** | JavaScript Fundamentals | [Open Webpage](LAB/Experiment-05/) | Arrays, objects, functions, reusable JS utility library |
-| **Exp 05B** | EJS Templating Engine | [View Docs](LAB/Exp05-EJS-Templating/) | Server-side rendering, view layouts, dynamic routing |
 | **Exp 07 & 08** | ES6 Modules & DOM Events | [Open Webpage](LAB/Experiment-07-08/) | ES6 `import`/`export`, classes, DOM event listeners |
-| **Exp 07 & 08B** | RESTful API and JWT Auth | [View Docs](LAB/Exp07-REST-API-and-Auth/) | Books CRUD API, bcrypt hashing, JSON Web Tokens |
 | **Exp 09–11** | AJAX, XML, JSON & Node HTTP | [View Docs](LAB/Experiment-09-10-11/) | Fetch API, jQuery `$.ajax`, XML `DOMParser`, Node HTTP API |
-| **Exp 09–11B** | Security, Rate Limiting & Docker | [View Docs](LAB/Exp09-11-Security-RateLimit-Deploy/) | Helmet headers, CORS policies, rate limiting, Docker |
 | **Exp 12** | Node.js, Express and EJS | [View Docs](LAB/Experiment-12-NodeJS-Express-EJS/) | Route parameters, query strings, POST body parsing |
 | **Exp 13A** | MongoDB Authentication | [View Docs](LAB/Experiment-13A-MongoDB-Auth/) | Mongoose models, session-based auth, password hashing |
 | **Exp 14** | PostgreSQL Relational Database | [View Docs](LAB/Experiment-14-PostgreSQL/) | Schema constraints, SQL CRUD, aggregations, indexing |
 | **Exp 15** | Django To-Do Application | [View Docs](LAB/Experiment-15/) | Django MTV, SQLite ORM, partial templates, unit tests |
-| **Exp 15B** | Real-time Chat with Socket.IO | [View Docs](LAB/Exp15-Realtime-Chat-SocketIO/) | WebSockets, event broadcasting, live client management |
 
 Open the full [Laboratory Experiments Index](LAB/) for setup steps, descriptions, and output previews.
 
@@ -90,7 +85,7 @@ A containerized Student Management API built with FastAPI, tested automatically 
 ## Technologies Used
 
 - **Frontend:** HTML5, CSS3, Bootstrap, Tailwind CSS, JavaScript (ES6+), jQuery
-- **Backend:** Node.js, Express.js, Python, Django, FastAPI, Socket.IO
+- **Backend:** Node.js, Express.js, Python, Django, FastAPI
 - **Templating:** EJS, Django Templates
 - **Databases:** MongoDB, PostgreSQL, SQLite
-- **DevOps & Security:** Docker, Docker Compose, GitHub Actions, Helmet, CORS, Rate Limiting, JWT, bcrypt
+- **DevOps & Security:** Docker, Docker Compose, GitHub Actions, Sessions, Cookies, RBAC, bcrypt
