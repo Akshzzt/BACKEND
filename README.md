@@ -76,6 +76,7 @@ A containerized Student Management API built with FastAPI, tested automatically 
 
 - **Repository:** [Akshzzt/DockerAPI](https://github.com/Akshzzt/DockerAPI)
 - **Docker Hub Image:** [akshzzt/student-api](https://hub.docker.com/r/akshzzt/student-api)
+- **Live Hosted URL:** [Student Management API](https://akshzzt-student-api.onrender.com/)
 
 #### What Was Implemented
 
