@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # Backend Development – UPES 2026
 
 **Author:** Akshat Purohit ([@Akshzzt](https://github.com/Akshzzt))  
