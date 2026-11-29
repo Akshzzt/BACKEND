@@ -34,6 +34,11 @@ npm run dev
 ```
 Open **http://localhost:3005** in your browser.
 
+## Output Preview
+![Output 1](./screenshots/1.png)
+![Output 2](./screenshots/2.png)
+![Output 3](./screenshots/3.png)
+
 
 
 

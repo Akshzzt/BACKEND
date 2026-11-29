@@ -9,27 +9,36 @@
 
     <div class="post">
 
-    <h1><%= post.title %></h1>
+        <h1><%= post.title %></h1>
 
-    <p>
-        <strong>Author:</strong>
-        <%= post.author %>
-    </p>
+        <p>
+            <strong>Author:</strong>
+            <%= post.author %>
+        </p>
 
-    <p>
-        <strong>Created:</strong>
-        <%= post.createdAt.toLocaleString() %>
-    </p>
+        <p>
+            <strong>Created:</strong>
+            <%= new Date(post.createdAt).toLocaleString() %>
+            <% if (post.updatedAt) { %>
+                | <strong>Updated:</strong>
+                <%= new Date(post.updatedAt).toLocaleString() %>
+            <% } %>
+        </p>
 
-    <hr>
+        <hr>
 
-    <p>
-        <%= post.content %>
-    </p>
+        <p style="white-space: pre-wrap;"><%= post.content %></p>
 
-</div>
+        <div class="post-actions">
+            <a class="btn btn-secondary" href="/posts/<%= post._id %>/edit">Edit</a>
+            <form action="/posts/<%= post._id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('Delete this post?');">
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+        </div>
 
-<a href="/">Back to Posts</a>
+    </div>
+
+    <a href="/">Back to Posts</a>
 
 </body>
 </html>

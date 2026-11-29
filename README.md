@@ -34,7 +34,7 @@ Practical implementations covering HTML5, CSS3, responsive design, JavaScript & 
 | **Exp 15** | Django To-Do Application | [View Docs](LAB/Experiment-15/) | Django MTV, SQLite ORM, partial templates, unit tests |
 | **Exp 15B** | Real-time Chat with Socket.IO | [View Docs](LAB/Exp15-Realtime-Chat-SocketIO/) | WebSockets, event broadcasting, live client management |
 
-Open the full [Laboratory Experiments Index](LAB/) for setup steps and run instructions.
+Open the full [Laboratory Experiments Index](LAB/) for setup steps, descriptions, and output previews.
 
 ---
 
@@ -49,8 +49,8 @@ Includes seven unit-wise backend implementations spanning Units 1 through 5 alon
 - **Unit 4:** [Docker, CI/CD Pipeline and Health Monitoring](Theory/Unit4-Docker-CICD-Monitoring/demo.html) ([Docs](Theory/Unit4-Docker-CICD-Monitoring/))
 - **Unit 5:** [Microservices Service Discovery and Async Events](Theory/Unit5-Microservices-Discovery/demo.html) ([Docs](Theory/Unit5-Microservices-Discovery/))
 - **Unit 5:** [Serverless FaaS and Performance Profiling](Theory/Unit5-Serverless-Profiling/demo.html) ([Docs](Theory/Unit5-Serverless-Profiling/))
-- **Assignment 1:** [My Notes App](Theory/Assignment_1_MyNotesApp/index.html)
-- **Assignment 2:** [PostgreSQL JSONB Report](Theory/assignment-2-jsonb/Assignment_2_Akshat_Purohit.md), [PostgreSQL Queries](Theory/assignment-2-jsonb/postgres_queries.sql), and [MongoDB Queries](Theory/assignment-2-jsonb/mongo_queries.js)
+- **Assignment 1:** [Notes Application Report](Theory/Assignment_1_MyNotesApp/README.md) and [Live Notes App](Theory/Assignment_1_MyNotesApp/index.html)
+- **Assignment 2:** [PostgreSQL JSONB Report](Theory/assignment-2-jsonb/Assignment_2_Akshat_Purohit.md), [SQL & MongoDB Script Viewer](Theory/assignment-2-jsonb/viewer.html), [PostgreSQL Queries](Theory/assignment-2-jsonb/postgres_queries.sql), and [MongoDB Queries](Theory/assignment-2-jsonb/mongo_queries.js)
 
 Open the [Theory Coursework Index](Theory/) for full details across all units.
 
@@ -58,13 +58,15 @@ Open the [Theory Coursework Index](Theory/) for full details across all units.
 
 ### 3. [Content Management System (`LAB/cms-lab/`)](LAB/cms-lab/)
 
-A server-side rendered blog management application built using Node.js, Express, EJS templates, and the native MongoDB driver.
+A containerized full-CRUD blog management application built using Node.js, Express, EJS templates, and MongoDB (with automatic JSON volume persistence fallback when running standalone in Docker).
 
-- `GET /`: Lists stored blog posts sorted newest-first.
+- `GET /` or `GET /posts`: Lists stored blog posts sorted newest-first.
 - `GET /posts/new` and `POST /posts`: Create post interface with validation and persistence.
-- `GET /posts/:id`: Detailed view querying documents via BSON `ObjectId`.
+- `GET /posts/:id`: Detailed view querying a single post.
+- `GET /posts/:id/edit` and `POST /posts/:id/edit`: Edit and update existing posts.
+- `POST /posts/:id/delete`: Delete a post.
 
-Open the [CMS Project Docs](LAB/cms-lab/) for route tables and setup steps.
+Open the [CMS Project Docs](LAB/cms-lab/) for route tables, Docker instructions, output previews, and setup steps.
 
 ---
 
@@ -86,7 +88,7 @@ A containerized Student Management API built with FastAPI, tested automatically 
 ## Technologies Used
 
 - **Frontend:** HTML5, CSS3, Bootstrap, Tailwind CSS, JavaScript (ES6+), jQuery
-- **Backend:** Node.js, Express.js, Python, Django, Socket.IO
+- **Backend:** Node.js, Express.js, Python, Django, FastAPI, Socket.IO
 - **Templating:** EJS, Django Templates
 - **Databases:** MongoDB, PostgreSQL, SQLite
 - **DevOps & Security:** Docker, Docker Compose, GitHub Actions, Helmet, CORS, Rate Limiting, JWT, bcrypt

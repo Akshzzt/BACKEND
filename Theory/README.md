@@ -26,9 +26,10 @@ Seven practical code implementations spanning all five units of the Backend Deve
 
 ## Completed Assignments
 
-### 1. [Assignment 1 — My Notes App (Web Storage and JSON)](Assignment_1_MyNotesApp/index.html)
-A client-side notes management application built using HTML5, CSS3, and JavaScript. Supports creating, editing, searching, and organizing notes directly in the browser.
+### 1. [Assignment 1 — My Notes App (Web Storage and JSON)](Assignment_1_MyNotesApp/README.md)
+A client-side notes management application built using HTML5, CSS3, and vanilla JavaScript. Notes are serialized with `JSON.stringify()` and persisted in browser `localStorage`, supporting creating, editing, deleting, searching, and completing notes directly in the browser.
 
+- [Written Report](Assignment_1_MyNotesApp/README.md)
 - [Open Live Notes Application](Assignment_1_MyNotesApp/index.html)
 
 ---
@@ -37,5 +38,6 @@ A client-side notes management application built using HTML5, CSS3, and JavaScri
 An investigation and implementation of semi-structured document storage inside PostgreSQL using `jsonb`, covering binary vs text JSON storage, GIN indexing, containment (`@>`) and path (`->`, `->>`, `?`) operators, dynamic updates, and a side-by-side comparison with MongoDB.
 
 - [Written Report](assignment-2-jsonb/Assignment_2_Akshat_Purohit.md)
+- [View SQL & MongoDB Script Viewer](assignment-2-jsonb/viewer.html)
 - [PostgreSQL SQL Queries](assignment-2-jsonb/postgres_queries.sql)
 - [MongoDB Queries](assignment-2-jsonb/mongo_queries.js)

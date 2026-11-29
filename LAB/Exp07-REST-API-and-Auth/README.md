@@ -14,8 +14,10 @@ This experiment combines a complete RESTful CRUD API with JSON Web Token (JWT) b
 | POST | `/auth/login` | Public | Submits credentials and returns a signed JWT |
 | GET | `/auth/me` | Protected | Returns the decoded token payload for the current user |
 
-
-
+## Output Preview (Exp 08)
+![Output 1](./screenshots/1.png)
+![Output 2](./screenshots/2.png)
+![Output 3](./screenshots/3.png)
 
 ### Books CRUD Routes (Exp 07)
 | Method | Route | Access | Description |
@@ -26,11 +28,10 @@ This experiment combines a complete RESTful CRUD API with JSON Web Token (JWT) b
 | PUT | `/api/books/:id` | Protected | Modifies attributes of an existing book record |
 | DELETE | `/api/books/:id` | Protected | Deletes a book record |
 
-
-
-
-
-
+## Output Preview (Exp 07)
+![Output 4](./screenshots/4.png)
+![Output 5](./screenshots/5.png)
+![Output 6](./screenshots/6.png)
 
 ## Source Files
 ```

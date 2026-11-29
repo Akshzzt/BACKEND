@@ -14,3 +14,6 @@ npm install
 npm run dev
 ```
 The service will listen on **http://localhost:4000**.
+
+## Output Preview
+![Exp13A Output](../screenshots/exp13a_output.jpg)

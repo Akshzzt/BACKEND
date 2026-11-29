@@ -11,3 +11,6 @@ Demonstrates all CSS inclusion methods (Inline, Internal, External, `@import`, a
 
 ## How to Run
 Open `index.html` directly in any modern web browser, or use Print Preview to observe `print.css`.
+
+## Output Preview
+![Exp02 Output](../screenshots/exp02_output.jpg)

@@ -15,3 +15,6 @@ npm install
 npm run dev
 ```
 Open **http://localhost:3000** in your browser.
+
+## Output Preview
+![Exp12 Output](../screenshots/exp12_output.jpg)

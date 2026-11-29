@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 2 - PostgreSQL JSONB &amp; MongoDB Script Viewer</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --ink: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --border: #d0d7de;
+      --code-bg: #f0f3f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    nav.topbar {
+      background: #1f2328;
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav.topbar a {
+      color: #e6edf3;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    nav.topbar a:hover { background: #30363d; }
+    .container {
+      max-width: 1020px;
+      margin: 28px auto;
+      padding: 0 20px;
+      display: grid;
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+    }
+    h1 { font-size: 24px; margin-bottom: 6px; }
+    h2 { font-size: 18px; margin-bottom: 6px; }
+    p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    button:hover { background: var(--accent-hover); }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Backend Development Theory</strong> | Assignment 2 Script Viewer</div>
+    <div>
+      <a href="../../">Home</a>
+      <a href="../">Theory Index</a>
+      <a href="Assignment_2_Akshat_Purohit.md">Written Report</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h1>Assignment 2: PostgreSQL as SQL + NoSQL (JSONB)</h1>
+      <p>Executable PostgreSQL <code>jsonb</code> script and equivalent MongoDB shell comparison queries by Akshat Purohit (SAP ID: 590014647).</p>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div>
+          <h2>PostgreSQL JSONB Script (<code>postgres_queries.sql</code>)</h2>
+          <p style="margin-bottom:0;">Covers schema creation, heterogeneous inserts, path/containment queries, partial updates, and GIN / B-Tree index benchmarks.</p>
+        </div>
+        <button type="button" onclick="copyBlock('sqlCode', this)">Copy SQL</button>
+      </div>
+      <pre id="sqlCode">-- Assignment 2: PostgreSQL as SQL + NoSQL (JSONB)
+-- Student: Akshat Purohit | SAP ID: 590014647
+
+-- Task 1: Schema
+DROP TABLE IF EXISTS products;
+CREATE TABLE products (
+    id         INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name       VARCHAR(120)  NOT NULL,
+    category   VARCHAR(50)   NOT NULL,
+    price      NUMERIC(10,2) NOT NULL CHECK (price >= 0),
+    attributes JSONB         NOT NULL
+);
+
+-- Task 2: Insert Data
+INSERT INTO products (name, category, price, attributes) VALUES
+('Nothing Phone (2a)', 'smartphone', 23999.00,
+    '{"brand": "Nothing", "ram_gb": 8, "storage_gb": 128, "5g": true}'),
+('Samsung Galaxy S24', 'smartphone', 74999.00,
+    '{"brand": "Samsung", "ram_gb": 8, "storage_gb": 256, "5g": true}'),
+('Nike Pegasus 41', 'footwear', 11895.00,
+    '{"brand": "Nike", "size_uk": 9, "waterproof": false, "sport": "running"}'),
+('Salomon XT-6', 'footwear', 16499.00,
+    '{"brand": "Salomon", "size_uk": 10, "waterproof": true, "sport": "trail"}'),
+('Sony WH-1000XM5', 'audio', 29990.00,
+    '{"brand": "Sony", "anc": true, "wireless": true, "battery_hrs": 30}');
+
+SELECT id, name, category, price, attributes FROM products ORDER BY id;
+
+-- Task 3: Category-Specific Queries
+SELECT name, attributes -&gt;&gt; 'brand' AS brand, (attributes -&gt;&gt; 'storage_gb')::int AS storage_gb
+FROM products
+WHERE category = 'smartphone'
+  AND (attributes -&gt;&gt; 'storage_gb')::int &gt;= 256;
+
+SELECT name, attributes -&gt;&gt; 'brand' AS brand, (attributes -&gt;&gt; 'size_uk')::int AS size_uk
+FROM products
+WHERE category = 'footwear'
+  AND (attributes -&gt;&gt; 'waterproof')::boolean = true;
+
+SELECT name, attributes -&gt;&gt; 'brand' AS brand, (attributes -&gt;&gt; 'battery_hrs')::int AS battery_hrs
+FROM products
+WHERE category = 'audio'
+  AND (attributes -&gt;&gt; 'battery_hrs')::int &gt; 20;
+
+-- Task 4: Containment Query
+SELECT name, category, price
+FROM products
+WHERE attributes @&gt; '{"5g": true}';
+
+-- Task 5: Update JSONB without ALTER TABLE
+UPDATE products
+SET attributes = attributes || '{"warranty_months": 24}'::jsonb
+WHERE name = 'Sony WH-1000XM5';
+
+SELECT name, attributes FROM products WHERE name = 'Sony WH-1000XM5';
+
+-- Task 6: Index and Compare (small table)
+EXPLAIN ANALYZE SELECT name FROM products WHERE attributes @&gt; '{"5g": true}';
+
+CREATE INDEX idx_products_attributes_gin ON products USING GIN (attributes);
+ANALYZE products;
+
+EXPLAIN ANALYZE SELECT name FROM products WHERE attributes @&gt; '{"5g": true}';
+
+-- Task 6.2: Large-table benchmark (150,000 rows)
+DROP TABLE IF EXISTS products_scale;
+CREATE TABLE products_scale (
+    id         INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name       VARCHAR(120)  NOT NULL,
+    category   VARCHAR(50)   NOT NULL,
+    price      NUMERIC(10,2) NOT NULL,
+    attributes JSONB         NOT NULL
+);
+
+INSERT INTO products_scale (name, category, price, attributes)
+SELECT
+    'Item-' || g,
+    CASE WHEN g % 3 = 0 THEN 'smartphone'
+         WHEN g % 3 = 1 THEN 'footwear'
+         ELSE 'audio' END,
+    1000 + (g % 50000),
+    CASE WHEN g % 3 = 0 THEN jsonb_build_object('brand', 'BrandA', 'storage_gb', CASE WHEN g % 2 = 0 THEN 256 ELSE 128 END, '5g', (g % 20 = 0))
+         WHEN g % 3 = 1 THEN jsonb_build_object('brand', 'BrandB', 'size_uk', 8 + (g % 4), 'waterproof', (g % 5 = 0))
+         ELSE jsonb_build_object('brand', 'BrandC', 'wireless', true, 'battery_hrs', 15 + (g % 25))
+    END
+FROM generate_series(1, 150000) AS g;
+
+ANALYZE products_scale;
+
+EXPLAIN ANALYZE SELECT name FROM products_scale WHERE attributes @&gt; '{"5g": true}';
+EXPLAIN ANALYZE SELECT name FROM products_scale WHERE category = 'smartphone' AND (attributes -&gt;&gt; 'storage_gb')::int &gt;= 256;
+
+CREATE INDEX idx_scale_attr_gin ON products_scale USING GIN (attributes);
+ANALYZE products_scale;
+
+EXPLAIN ANALYZE SELECT name FROM products_scale WHERE attributes @&gt; '{"5g": true}';
+EXPLAIN ANALYZE SELECT name FROM products_scale WHERE category = 'smartphone' AND (attributes -&gt;&gt; 'storage_gb')::int &gt;= 256;
+
+CREATE INDEX idx_scale_storage_btree ON products_scale (((attributes -&gt;&gt; 'storage_gb')::int));
+ANALYZE products_scale;
+
+EXPLAIN ANALYZE SELECT name FROM products_scale WHERE (attributes -&gt;&gt; 'storage_gb')::int &gt;= 256;</pre>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div>
+          <h2>MongoDB Equivalent Script (<code>mongo_queries.js</code>)</h2>
+          <p style="margin-bottom:0;">Side-by-side <code>mongosh</code> queries demonstrating document insertion, nested dot-notation filtering, <code>$set</code>, and indexing.</p>
+        </div>
+        <button type="button" onclick="copyBlock('mongoCode', this)">Copy JS</button>
+      </div>
+      <pre id="mongoCode">// Assignment 2 - Task 7: MongoDB Comparison
+// Student: Akshat Purohit | SAP ID: 590014647
+
+const catalog = db.getSiblingDB("catalog_db");
+catalog.products.drop();
+
+// Task 2: Insert 5 products
+catalog.products.insertMany([
+  {
+    name: "Nothing Phone (2a)",
+    category: "smartphone",
+    price: 23999.00,
+    attributes: { brand: "Nothing", ram_gb: 8, storage_gb: 128, "5g": true }
+  },
+  {
+    name: "Samsung Galaxy S24",
+    category: "smartphone",
+    price: 74999.00,
+    attributes: { brand: "Samsung", ram_gb: 8, storage_gb: 256, "5g": true }
+  },
+  {
+    name: "Nike Pegasus 41",
+    category: "footwear",
+    price: 11895.00,
+    attributes: { brand: "Nike", size_uk: 9, waterproof: false, sport: "running" }
+  },
+  {
+    name: "Salomon XT-6",
+    category: "footwear",
+    price: 16499.00,
+    attributes: { brand: "Salomon", size_uk: 10, waterproof: true, sport: "trail" }
+  },
+  {
+    name: "Sony WH-1000XM5",
+    category: "audio",
+    price: 29990.00,
+    attributes: { brand: "Sony", anc: true, wireless: true, battery_hrs: 30 }
+  }
+]);
+
+// Task 3 equivalents
+print("Smartphone &gt;= 256GB:");
+printjson(
+  catalog.products.find(
+    { category: "smartphone", "attributes.storage_gb": { $gte: 256 } },
+    { _id: 0, name: 1, "attributes.brand": 1, "attributes.storage_gb": 1 }
+  ).toArray()
+);
+
+print("Waterproof footwear:");
+printjson(
+  catalog.products.find(
+    { category: "footwear", "attributes.waterproof": true },
+    { _id: 0, name: 1, "attributes.brand": 1, "attributes.size_uk": 1 }
+  ).toArray()
+);
+
+print("Audio battery &gt; 20 hrs:");
+printjson(
+  catalog.products.find(
+    { category: "audio", "attributes.battery_hrs": { $gt: 20 } },
+    { _id: 0, name: 1, "attributes.brand": 1, "attributes.battery_hrs": 1 }
+  ).toArray()
+);
+
+// Task 4 equivalents
+print("5g: true:");
+printjson(
+  catalog.products.find({ "attributes.5g": true }, { _id: 0, name: 1, category: 1 }).toArray()
+);
+
+print("anc exists:");
+printjson(
+  catalog.products.find({ "attributes.anc": { $exists: true } }, { _id: 0, name: 1 }).toArray()
+);
+
+// Task 5 equivalent
+catalog.products.updateOne(
+  { name: "Sony WH-1000XM5" },
+  { $set: { "attributes.warranty_months": 24 } }
+);
+print("After $set:");
+printjson(catalog.products.findOne({ name: "Sony WH-1000XM5" }, { _id: 0 }));
+
+// Task 6 equivalent
+print("Create index:");
+print(catalog.products.createIndex({ "attributes.storage_gb": 1 }));</pre>
+    </section>
+  </main>
+
+  <script>
+    function copyBlock(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = original; }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -11,3 +11,6 @@ A comprehensive interactive showcase of standard HTML5 elements, semantic page s
 
 ## How to Run
 Open `index.html` directly in any modern web browser.
+
+## Output Preview
+![Exp01 Output](../screenshots/exp01_output.jpg)

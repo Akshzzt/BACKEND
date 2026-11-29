@@ -26,6 +26,10 @@ node app.js
 ```
 The server will start on **http://localhost:3004**.
 
+## Output Preview
+![Output 1](./screenshots/1.png)
+![Output 2](./screenshots/2.png)
+![Output 3](./screenshots/3.png)
 
 ## Testing Endpoints
 ```bash

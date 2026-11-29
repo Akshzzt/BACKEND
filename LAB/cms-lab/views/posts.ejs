@@ -9,9 +9,15 @@
 
     <h1>Simple CMS</h1>
 
-    <a href="/posts/new">Create New Post</a>
+    <p><a class="btn btn-primary" href="/posts/new">Create New Post</a></p>
 
     <h2>Blog Posts</h2>
+
+    <% if (posts.length === 0) { %>
+        <div class="post">
+            <p>No posts yet. Create your first post!</p>
+        </div>
+    <% } %>
 
     <% posts.forEach(post => { %>
 
@@ -30,8 +36,19 @@
 
             <p>
                 <strong>Created:</strong>
-                <%= post.createdAt.toLocaleString() %>
+                <%= new Date(post.createdAt).toLocaleString() %>
+                <% if (post.updatedAt) { %>
+                    | <strong>Updated:</strong>
+                    <%= new Date(post.updatedAt).toLocaleString() %>
+                <% } %>
             </p>
+
+            <div class="post-actions">
+                <a class="btn btn-secondary" href="/posts/<%= post._id %>/edit">Edit</a>
+                <form action="/posts/<%= post._id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('Delete this post?');">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
 
         </div>
 

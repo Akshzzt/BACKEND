@@ -5,3 +5,5 @@ __pycache__/
 *.pyc
 .DS_Store
 *.sqlite3
+LAB/cms-lab/data/
+LAB/cms-lab/docker-data/*.json

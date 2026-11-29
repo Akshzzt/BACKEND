@@ -38,13 +38,24 @@ docker compose up --build
 docker compose down
 ```
 
+## Output Preview
 
+### Via Docker
+![Output 1](./screenshots/1.png)
 
+### Exp 09
+![Output 2](./screenshots/2.png)
+![Output 3](./screenshots/3.png)
 
+### Exp 10
+![Output 4](./screenshots/4.png)
+![Output 5](./screenshots/5.png)
+![Output 6](./screenshots/6.png)
 
-
-
-
+### Exp 11
+![Output 7](./screenshots/7.png)
+![Output 8](./screenshots/8.png)
+![Output 9](./screenshots/9.png)
 
 ## Route Endpoints
 | Method | Route | Description |
