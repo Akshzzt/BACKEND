@@ -1,5 +1,5 @@
-﻿// ============================================================
-// Experiment 12 â€“ Node.js, NPM, Express, Nodemon and EJS
+// ============================================================
+// Experiment 12 – Node.js, NPM, Express, Nodemon and EJS
 // Akshat Purohit | Backend Development Lab | UPES 2026
 // ============================================================
 // How to run:
@@ -13,7 +13,7 @@ const path    = require('path');
 const app     = express();
 const PORT    = 3000;
 
-// â”€â”€â”€ 1. MIDDLEWARE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── 1. MIDDLEWARE ────────────────────────────────────────────
 // Parse URL-encoded form bodies (application/x-www-form-urlencoded)
 app.use(express.urlencoded({ extended: true }));
 // Parse JSON bodies
@@ -21,37 +21,37 @@ app.use(express.json());
 // Serve static files from /public
 app.use(express.static(path.join(__dirname, 'public')));
 
-// â”€â”€â”€ 2. TEMPLATE ENGINE (EJS) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── 2. TEMPLATE ENGINE (EJS) ────────────────────────────────
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-// â”€â”€â”€ 3. SIMPLE LOGGER MIDDLEWARE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── 3. SIMPLE LOGGER MIDDLEWARE ─────────────────────────────
 app.use((req, res, next) => {
   const now = new Date().toISOString();
   console.log(`[${now}] ${req.method} ${req.url}`);
   next(); // pass control to the next middleware/route
 });
 
-// â”€â”€â”€ 4. ROUTES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── 4. ROUTES ───────────────────────────────────────────────
 
-// HOME â€“ demonstrates res.render() with EJS
+// HOME – demonstrates res.render() with EJS
 app.get('/', (req, res) => {
   res.render('index', {
-    title:  'Experiment 12 â€“ Node.js & Express',
+    title:  'Experiment 12 – Node.js & Express',
     author: 'Akshat Purohit',
     year:   new Date().getFullYear(),
     routes: [
-      { path: '/',           desc: 'Home â€“ EJS render' },
-      { path: '/text',       desc: 'res.send() â€“ plain text' },
-      { path: '/html',       desc: 'res.send() â€“ HTML string' },
-      { path: '/json',       desc: 'res.json() â€“ JSON response' },
-      { path: '/status',     desc: 'res.status(201) â€“ custom status' },
-      { path: '/user/42',    desc: 'Route param â€“ :id' },
-      { path: '/product/electronics/99', desc: 'Multi-params â€“ :cat/:id' },
+      { path: '/',           desc: 'Home – EJS render' },
+      { path: '/text',       desc: 'res.send() – plain text' },
+      { path: '/html',       desc: 'res.send() – HTML string' },
+      { path: '/json',       desc: 'res.json() – JSON response' },
+      { path: '/status',     desc: 'res.status(201) – custom status' },
+      { path: '/user/42',    desc: 'Route param – :id' },
+      { path: '/product/electronics/99', desc: 'Multi-params – :cat/:id' },
       { path: '/search?q=node&page=2',   desc: 'Query params' },
       { path: '/calculate?num1=15&num2=5&operation=add', desc: 'Calc query' },
       { path: '/form',       desc: 'POST form with EJS render' },
-      { path: '/students',   desc: 'EJS loop â€“ student table' },
+      { path: '/students',   desc: 'EJS loop – student table' },
       { path: '/about',      desc: 'Static EJS page' },
     ]
   });
@@ -68,10 +68,10 @@ app.get('/html', (req, res) => {
     <html><head><title>HTML Response</title>
     <link rel="stylesheet" href="/style.css"></head>
     <body>
-      <nav class="navbar"><a href="/">â† Home</a></nav>
+      <nav class="navbar"><a href="/">← Home</a></nav>
       <div class="container"><div class="card">
         <h1>HTML Response via res.send()</h1>
-        <p>This HTML string was generated directly in the route handler â€” no template engine used.</p>
+        <p>This HTML string was generated directly in the route handler — no template engine used.</p>
         <p><strong>Endpoint:</strong> <code>GET /html</code></p>
       </div></div>
     </body></html>
@@ -97,7 +97,7 @@ app.get('/status', (req, res) => {
   });
 });
 
-// ROUTE PARAMETER â€“ :id
+// ROUTE PARAMETER – :id
 app.get('/user/:id', (req, res) => {
   const { id } = req.params;
   res.render('user', {
@@ -113,7 +113,7 @@ app.get('/user/:id', (req, res) => {
   });
 });
 
-// MULTI ROUTE PARAMETERS â€“ :category/:id
+// MULTI ROUTE PARAMETERS – :category/:id
 app.get('/product/:category/:id', (req, res) => {
   const { category, id } = req.params;
   res.json({
@@ -122,7 +122,7 @@ app.get('/product/:category/:id', (req, res) => {
   });
 });
 
-// QUERY PARAMETERS â€“ search
+// QUERY PARAMETERS – search
 app.get('/search', (req, res) => {
   const { q = '', page = 1, limit = 10 } = req.query;
   const mockResults = q
@@ -131,7 +131,7 @@ app.get('/search', (req, res) => {
   res.json({ query: q, page: parseInt(page), limit: parseInt(limit), results: mockResults });
 });
 
-// QUERY PARAMETERS â€“ calculator
+// QUERY PARAMETERS – calculator
 app.get('/calculate', (req, res) => {
   const { num1, num2, operation = 'add' } = req.query;
   const n1 = parseFloat(num1), n2 = parseFloat(num2);
@@ -147,7 +147,7 @@ app.get('/form', (req, res) => {
   res.render('form', { title: 'Submit Form', result: null, error: null });
 });
 
-// POST FORM â€“ handle form submission
+// POST FORM – handle form submission
 app.post('/form', (req, res) => {
   const { name, email, age, course } = req.body;
   if (!name || !email) {
@@ -160,7 +160,7 @@ app.post('/form', (req, res) => {
   });
 });
 
-// STUDENTS LIST â€“ EJS loop demo
+// STUDENTS LIST – EJS loop demo
 const students = [
   { id: 1, name: 'Akshat Purohit', branch: 'CSE',  marks: 95 },
   { id: 2, name: 'Priya Sharma',   branch: 'ECE',  marks: 88 },
@@ -174,7 +174,7 @@ app.get('/students', (req, res) => {
   res.render('students', { title: 'Student List', students, avg });
 });
 
-// ABOUT â€“ static EJS page
+// ABOUT – static EJS page
 app.get('/about', (req, res) => {
   res.render('about', {
     title: 'About This App',
@@ -186,9 +186,9 @@ app.get('/about', (req, res) => {
   });
 });
 
-// 404 HANDLER â€“ must be last
+// 404 HANDLER – must be last
 app.use((req, res) => {
-  res.status(404).render('404', { title: '404 â€“ Not Found', url: req.url });
+  res.status(404).render('404', { title: '404 – Not Found', url: req.url });
 });
 
 // ERROR HANDLER
@@ -197,13 +197,13 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Internal Server Error', message: err.message });
 });
 
-// â”€â”€â”€ 5. START SERVER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── 5. START SERVER ──────────────────────────────────────────
 app.listen(PORT, () => {
-  console.log('â•”â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•—');
-  console.log(`â•‘  Exp 12 â€“ Express server running          â•‘`);
-  console.log(`â•‘  URL: http://localhost:${PORT}              â•‘`);
-  console.log(`â•‘  Node: ${process.version}                        â•‘`);
-  console.log('â•šâ•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•');
+  console.log('╔══════════════════════════════════════════╗');
+  console.log(`║  Exp 12 – Express server running          ║`);
+  console.log(`║  URL: http://localhost:${PORT}              ║`);
+  console.log(`║  Node: ${process.version}                        ║`);
+  console.log('╚══════════════════════════════════════════╝');
 });
 
 module.exports = app;

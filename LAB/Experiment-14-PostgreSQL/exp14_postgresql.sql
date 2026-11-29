@@ -1,5 +1,5 @@
-﻿-- ============================================================
--- Experiment 14 â€“ PostgreSQL: Relational Database Lab
+-- ============================================================
+-- Experiment 14 – PostgreSQL: Relational Database Lab
 -- Akshat Purohit | Backend Development Lab | UPES 2026
 -- ============================================================
 -- How to run:
@@ -8,12 +8,12 @@
 --   3. \i path/to/exp14_postgresql.sql
 -- ============================================================
 
--- â”€â”€â”€ 1. CREATE DATABASE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ─── 1. CREATE DATABASE ───────────────────────────────────────
 -- Run this line separately in psql, then reconnect:
 -- CREATE DATABASE student_management;
 -- \c student_management
 
--- â”€â”€â”€ 2. CREATE TABLE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ─── 2. CREATE TABLE ─────────────────────────────────────────
 DROP TABLE IF EXISTS students;
 
 CREATE TABLE students (
@@ -26,7 +26,7 @@ CREATE TABLE students (
     active          BOOLEAN       DEFAULT TRUE
 );
 
--- â”€â”€â”€ 3. INSERT â€“ CREATE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ─── 3. INSERT – CREATE ───────────────────────────────────────
 INSERT INTO students (name, branch, email, enrollment_date, marks) VALUES
     ('Akshat Purohit', 'CSE',  'akshat@upes.ac.in',  '2023-08-01', 95.00),
     ('Priya Sharma',   'ECE',  'priya@upes.ac.in',   '2023-08-01', 88.50),
@@ -36,7 +36,7 @@ INSERT INTO students (name, branch, email, enrollment_date, marks) VALUES
     ('Riya Patel',     'CSE',  'riya@upes.ac.in',    '2024-06-01', 91.50),
     ('Mohan Das',      'EEE',  'mohan@upes.ac.in',   '2023-08-01', 74.25);
 
--- â”€â”€â”€ 4. READ â€“ SELECT Queries â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ─── 4. READ – SELECT Queries ─────────────────────────────────
 
 -- 4.1 All students
 SELECT * FROM students ORDER BY id;
@@ -74,7 +74,7 @@ FROM students
 ORDER BY marks DESC
 LIMIT 3;
 
--- â”€â”€â”€ 5. UPDATE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ─── 5. UPDATE ────────────────────────────────────────────────
 
 -- 5.1 Change Neha's branch from IT to CSE
 UPDATE students
@@ -89,7 +89,7 @@ WHERE branch = 'CSE';
 -- Verify updates
 SELECT name, branch, marks FROM students ORDER BY id;
 
--- â”€â”€â”€ 6. DELETE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ─── 6. DELETE ────────────────────────────────────────────────
 
 -- 6.1 Soft delete: deactivate instead of remove (best practice)
 UPDATE students
@@ -103,7 +103,7 @@ WHERE email = 'mohan@upes.ac.in';
 -- Verify after delete
 SELECT * FROM students;
 
--- â”€â”€â”€ 7. ADVANCED QUERIES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ─── 7. ADVANCED QUERIES ──────────────────────────────────────
 
 -- 7.1 Grade classification using CASE
 SELECT
@@ -131,14 +131,14 @@ SELECT
     SUM(marks)          AS total_marks
 FROM students;
 
--- â”€â”€â”€ 8. CREATE INDEX â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ─── 8. CREATE INDEX ──────────────────────────────────────────
 CREATE INDEX IF NOT EXISTS idx_students_branch ON students(branch);
 CREATE INDEX IF NOT EXISTS idx_students_email  ON students(email);
 
 -- Check index usage
 EXPLAIN ANALYZE SELECT * FROM students WHERE branch = 'CSE';
 
--- â”€â”€â”€ 9. PSQL META-COMMANDS (run inside psql, no semicolon) â”€â”€â”€â”€
+-- ─── 9. PSQL META-COMMANDS (run inside psql, no semicolon) ────
 -- \l                      -- list databases
 -- \c student_management   -- connect to database
 -- \dt                     -- list tables
@@ -146,6 +146,6 @@ EXPLAIN ANALYZE SELECT * FROM students WHERE branch = 'CSE';
 -- \du                     -- list users/roles
 -- \q                      -- quit psql
 
--- â”€â”€â”€ 10. BACKUP & RESTORE (run in terminal, not inside psql) â”€â”€
+-- ─── 10. BACKUP & RESTORE (run in terminal, not inside psql) ──
 -- pg_dump student_management > backup.sql
 -- psql student_management   < backup.sql

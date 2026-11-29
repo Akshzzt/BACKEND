@@ -1,4 +1,4 @@
-﻿// Exp07+08 â€“ RESTful API with JWT Authentication
+// Exp07+08 – RESTful API with JWT Authentication
 // Exp 07: CRUD REST API for Books resource
 // Exp 08: JWT-based login & protected routes
 
@@ -13,7 +13,7 @@ app.use(express.json());
 const PORT = 3007;
 const SECRET = process.env.JWT_SECRET || 'mySuperSecretKey2026';
 
-// â”€â”€â”€ In-Memory Data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── In-Memory Data ───────────────────────────────────────────────────────────
 let books = [
   { id: 1, title: 'The Pragmatic Programmer', author: 'Hunt & Thomas', genre: 'Tech', year: 1999 },
   { id: 2, title: 'Clean Code',               author: 'Robert Martin',  genre: 'Tech', year: 2008 },
@@ -26,7 +26,7 @@ const users = [
   { id: 1, username: 'akshat', passwordHash: bcrypt.hashSync('password123', 10), role: 'admin' },
 ];
 
-// â”€â”€â”€ Middleware: JWT Auth Guard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Middleware: JWT Auth Guard ───────────────────────────────────────────────
 function protect(req, res, next) {
   const header = req.headers.authorization;
   if (!header || !header.startsWith('Bearer ')) {
@@ -40,8 +40,8 @@ function protect(req, res, next) {
   }
 }
 
-// â”€â”€â”€ EXP 08: Auth Routes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-// POST /auth/login â†’ returns JWT token
+// ─── EXP 08: Auth Routes ─────────────────────────────────────────────────────
+// POST /auth/login → returns JWT token
 app.post('/auth/login', async (req, res) => {
   const { username, password } = req.body;
   const user = users.find(u => u.username === username);
@@ -52,13 +52,13 @@ app.post('/auth/login', async (req, res) => {
   res.json({ message: 'Login successful', token, expiresIn: '1h' });
 });
 
-// GET /auth/me â†’ protected â€“ returns logged-in user info
+// GET /auth/me → protected – returns logged-in user info
 app.get('/auth/me', protect, (req, res) => {
   res.json({ message: 'You are authenticated!', user: req.user });
 });
 
-// â”€â”€â”€ EXP 07: Books CRUD API â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-// GET /api/books â€“ list all (public)
+// ─── EXP 07: Books CRUD API ──────────────────────────────────────────────────
+// GET /api/books – list all (public)
 app.get('/api/books', (req, res) => {
   const { genre, author } = req.query;
   let result = books;
@@ -67,14 +67,14 @@ app.get('/api/books', (req, res) => {
   res.json({ count: result.length, books: result });
 });
 
-// GET /api/books/:id â€“ single book (public)
+// GET /api/books/:id – single book (public)
 app.get('/api/books/:id', (req, res) => {
   const book = books.find(b => b.id === parseInt(req.params.id));
   if (!book) return res.status(404).json({ error: 'Book not found' });
   res.json(book);
 });
 
-// POST /api/books â€“ create (protected)
+// POST /api/books – create (protected)
 app.post('/api/books', protect, (req, res) => {
   const { title, author, genre, year } = req.body;
   if (!title || !author) return res.status(400).json({ error: 'title and author are required' });
@@ -83,7 +83,7 @@ app.post('/api/books', protect, (req, res) => {
   res.status(201).json({ message: 'Book created', book });
 });
 
-// PUT /api/books/:id â€“ update (protected)
+// PUT /api/books/:id – update (protected)
 app.put('/api/books/:id', protect, (req, res) => {
   const idx = books.findIndex(b => b.id === parseInt(req.params.id));
   if (idx === -1) return res.status(404).json({ error: 'Book not found' });
@@ -91,7 +91,7 @@ app.put('/api/books/:id', protect, (req, res) => {
   res.json({ message: 'Book updated', book: books[idx] });
 });
 
-// DELETE /api/books/:id â€“ delete (protected)
+// DELETE /api/books/:id – delete (protected)
 app.delete('/api/books/:id', protect, (req, res) => {
   const idx = books.findIndex(b => b.id === parseInt(req.params.id));
   if (idx === -1) return res.status(404).json({ error: 'Book not found' });
@@ -99,10 +99,10 @@ app.delete('/api/books/:id', protect, (req, res) => {
   res.json({ message: 'Book deleted', book: deleted[0] });
 });
 
-// â”€â”€â”€ API Index â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── API Index ────────────────────────────────────────────────────────────────
 app.get('/', (req, res) => {
   res.json({
-    message: 'Exp07+08 â€“ RESTful Books API with JWT Auth',
+    message: 'Exp07+08 – RESTful Books API with JWT Auth',
     auth: { login: 'POST /auth/login', me: 'GET /auth/me (protected)' },
     books: {
       list:   'GET  /api/books?genre=Tech',

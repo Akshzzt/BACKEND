@@ -1,4 +1,4 @@
-﻿# Exp 15 â€“ Real-time Chat with Socket.IO
+# Exp 15 – Real-time Chat with Socket.IO
 
 ## Summary
 A functional group chat application demonstrating full-duplex, event-driven communication using Socket.IO and Express. The project covers client connection lifecycles, real-time message broadcasting, room-less public discussions, and active user presence tracking.
@@ -15,10 +15,10 @@ A functional group chat application demonstrating full-duplex, event-driven comm
 ## Directory Structure
 ```
 Exp15-Realtime-Chat-SocketIO/
-â”œâ”€â”€ server.js           # Express and Socket.IO server implementation
-â”œâ”€â”€ package.json        # Dependencies
-â””â”€â”€ public/
-    â””â”€â”€ index.html      # Responsive chat interface with Socket.IO client library
+├── server.js           # Express and Socket.IO server implementation
+├── package.json        # Dependencies
+└── public/
+    └── index.html      # Responsive chat interface with Socket.IO client library
 ```
 
 ## How to Run

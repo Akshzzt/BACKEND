@@ -68,6 +68,21 @@ Open the [CMS Project Docs](LAB/cms-lab/) for route tables and setup steps.
 
 ---
 
+### 4. PBL TASK — DockerAPI (Containerized FastAPI Service)
+
+A containerized Student Management API built with FastAPI, tested automatically with `pytest` and `requests`, and deployed through a GitHub Actions CI/CD pipeline to Docker Hub.
+
+- **Repository:** [Akshzzt/DockerAPI](https://github.com/Akshzzt/DockerAPI)
+
+#### What Was Implemented
+
+- **FastAPI Application (`main.py`):** Stateless Student Management API with `/`, `/health`, and full CRUD routes under `/students`, plus structured request logging middleware.
+- **Automated Route Testing (`automationTesting.py`):** Verifies all endpoints and error responses using `requests` and `pytest`.
+- **Containerization (`Dockerfile` & `docker-compose.yml`):** Packages the service on `python:3.12-slim` with a `/health` check and single-command local orchestration.
+- **CI/CD Pipeline (`.github/workflows/ActionsYaml.yaml`):** Runs `automationTesting.py` on every push and pull request to `main`, then builds and pushes the Docker image to Docker Hub once tests pass.
+
+---
+
 ## Technologies Used
 
 - **Frontend:** HTML5, CSS3, Bootstrap, Tailwind CSS, JavaScript (ES6+), jQuery

@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const EventEmitter = require('events');
 
 const app = express();

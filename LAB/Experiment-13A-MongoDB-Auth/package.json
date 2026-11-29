@@ -1,7 +1,7 @@
-﻿{
+{
   "name": "exp13a-mongodb-auth",
   "version": "1.0.0",
-  "description": "Experiment 13A â€“ MongoDB, Mongoose, Express User Registration & Login System",
+  "description": "Experiment 13A – MongoDB, Mongoose, Express User Registration & Login System",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

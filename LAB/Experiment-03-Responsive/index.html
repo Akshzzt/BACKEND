@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Experiment 3 â€“ Responsive Web Page</title>
+  <title>Experiment 3 – Responsive Web Page</title>
   <style>
     /* ===== CSS Reset ===== */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -110,7 +110,7 @@
     .section-title { font-size: 1.8rem; font-weight: 700; color: var(--primary); text-align: center; margin-bottom: 8px; }
     .section-sub   { text-align: center; color: var(--muted); margin-bottom: 40px; }
 
-    /* ===== FEATURES â€“ FLEXBOX 3-COLUMN ===== */
+    /* ===== FEATURES – FLEXBOX 3-COLUMN ===== */
     .features-flex {
       display: flex;
       gap: 24px;
@@ -131,7 +131,7 @@
     .feature-card h3    { font-size: 1.1rem; margin-bottom: 8px; color: var(--primary); }
     .feature-card p     { font-size: 0.9rem; color: var(--muted); }
 
-    /* ===== SKILLS â€“ CSS GRID ===== */
+    /* ===== SKILLS – CSS GRID ===== */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -151,7 +151,7 @@
     .progress-bar     { height: 6px; background: var(--border); border-radius: 3px; margin-top: 8px; overflow: hidden; }
     .progress-fill    { height: 100%; background: var(--accent); border-radius: 3px; transition: width 1s ease; }
 
-    /* ===== BLOG â€“ CSS GRID AUTO-FIT ===== */
+    /* ===== BLOG – CSS GRID AUTO-FIT ===== */
     .blog-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -184,7 +184,7 @@
       font-size: 0.75rem;
     }
 
-    /* ===== CONTACT â€“ FORM ===== */
+    /* ===== CONTACT – FORM ===== */
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -267,13 +267,13 @@
 
     /* ===== MEDIA QUERIES ===== */
 
-    /* Tablets (â‰¤ 1024px): 3-col grid â†’ 2-col */
+    /* Tablets (≤ 1024px): 3-col grid → 2-col */
     @media (max-width: 1024px) {
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
 
-    /* Tablets (â‰¤ 768px): collapse multi-column to single */
+    /* Tablets (≤ 768px): collapse multi-column to single */
     @media (max-width: 768px) {
       /* Nav: hide links, show hamburger */
       .nav-links {
@@ -290,7 +290,7 @@
       .nav-links.open { display: flex; }
       .hamburger      { display: flex; }
 
-      /* Contact form â†’ single column */
+      /* Contact form → single column */
       .contact-grid   { grid-template-columns: 1fr; }
       .footer-grid    { grid-template-columns: 1fr; }
 
@@ -299,7 +299,7 @@
       section         { padding: 40px 0; }
     }
 
-    /* Phones (â‰¤ 480px) */
+    /* Phones (≤ 480px) */
     @media (max-width: 480px) {
       .hero { padding: 50px 16px; }
       .hero-btns { flex-direction: column; align-items: center; }
@@ -332,7 +332,7 @@
 
 <!-- ====== NAVBAR ====== -->
 <nav class="navbar">
-  <span class="brand">ðŸš€ BackendLab</span>
+  <span class="brand">🚀 BackendLab</span>
   <ul class="nav-links" id="navLinks">
     <li><a href="#features">Features</a></li>
     <li><a href="#skills">Skills</a></li>
@@ -359,29 +359,29 @@
   </div>
 </section>
 
-<!-- ====== FEATURES â€“ Flexbox ====== -->
+<!-- ====== FEATURES – Flexbox ====== -->
 <section id="features">
   <div class="container">
     <h2 class="section-title">Why Responsive Design?</h2>
-    <p class="section-sub">Built with Flexbox â€” items wrap automatically on small screens.</p>
+    <p class="section-sub">Built with Flexbox — items wrap automatically on small screens.</p>
     <div class="features-flex">
       <div class="feature-card">
-        <div class="icon">ðŸ“±</div>
+        <div class="icon">📱</div>
         <h3>Mobile-First</h3>
         <p>Design starts from the smallest screen and scales up using min-width media queries.</p>
       </div>
       <div class="feature-card">
-        <div class="icon">âš¡</div>
+        <div class="icon">⚡</div>
         <h3>Fast &amp; Lightweight</h3>
         <p>Zero JavaScript frameworks. Pure CSS Flexbox and Grid handle all layout needs.</p>
       </div>
       <div class="feature-card">
-        <div class="icon">â™¿</div>
+        <div class="icon">♿</div>
         <h3>Accessible</h3>
         <p>Semantic HTML + proper aria attributes + keyboard navigation support built-in.</p>
       </div>
       <div class="feature-card">
-        <div class="icon">ðŸŽ¨</div>
+        <div class="icon">🎨</div>
         <h3>CSS Variables</h3>
         <p>Colors, spacing, and sizing controlled via :root variables for easy theming.</p>
       </div>
@@ -389,32 +389,32 @@
   </div>
 </section>
 
-<!-- ====== SKILLS â€“ Grid ====== -->
+<!-- ====== SKILLS – Grid ====== -->
 <section id="skills">
   <div class="container">
     <h2 class="section-title">Tech Stack</h2>
-    <p class="section-sub">Built with CSS Grid â€” grid-template-columns: repeat(4, 1fr).</p>
+    <p class="section-sub">Built with CSS Grid — grid-template-columns: repeat(4, 1fr).</p>
     <div class="skills-grid">
-      <div class="skill-card"><span>ðŸŒ</span><p>HTML5</p><div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div></div>
-      <div class="skill-card"><span>ðŸŽ¨</span><p>CSS3</p><div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div></div>
-      <div class="skill-card"><span>âš™ï¸</span><p>JavaScript</p><div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div></div>
-      <div class="skill-card"><span>ðŸŸ¢</span><p>Node.js</p><div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div></div>
-      <div class="skill-card"><span>ðŸš‚</span><p>Express.js</p><div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div></div>
-      <div class="skill-card"><span>ðŸƒ</span><p>MongoDB</p><div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div></div>
-      <div class="skill-card"><span>ðŸ˜</span><p>PostgreSQL</p><div class="progress-bar"><div class="progress-fill" style="width:70%"></div></div></div>
-      <div class="skill-card"><span>ðŸ™</span><p>Git / GitHub</p><div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div></div>
+      <div class="skill-card"><span>🌐</span><p>HTML5</p><div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div></div>
+      <div class="skill-card"><span>🎨</span><p>CSS3</p><div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div></div>
+      <div class="skill-card"><span>⚙️</span><p>JavaScript</p><div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div></div>
+      <div class="skill-card"><span>🟢</span><p>Node.js</p><div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div></div>
+      <div class="skill-card"><span>🚂</span><p>Express.js</p><div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div></div>
+      <div class="skill-card"><span>🍃</span><p>MongoDB</p><div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div></div>
+      <div class="skill-card"><span>🐘</span><p>PostgreSQL</p><div class="progress-bar"><div class="progress-fill" style="width:70%"></div></div></div>
+      <div class="skill-card"><span>🐙</span><p>Git / GitHub</p><div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div></div>
     </div>
   </div>
 </section>
 
-<!-- ====== BLOG â€“ auto-fit grid ====== -->
+<!-- ====== BLOG – auto-fit grid ====== -->
 <section id="blog">
   <div class="container">
     <h2 class="section-title">Lab Experiments</h2>
     <p class="section-sub">grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))</p>
     <div class="blog-grid">
       <div class="blog-card">
-        <div class="blog-thumb" style="background:#eaf4fb;">ðŸŒ</div>
+        <div class="blog-thumb" style="background:#eaf4fb;">🌐</div>
         <div class="blog-body">
           <h3>Exp 01: HTML5 Elements</h3>
           <p>A comprehensive page using all HTML5 semantic, form, media, and interactive elements.</p>
@@ -422,7 +422,7 @@
         </div>
       </div>
       <div class="blog-card">
-        <div class="blog-thumb" style="background:#fef9e7;">ðŸŽ¨</div>
+        <div class="blog-thumb" style="background:#fef9e7;">🎨</div>
         <div class="blog-body">
           <h3>Exp 02: CSS Types</h3>
           <p>Inline, Internal, and External CSS with selectors, box model, flexbox, and animations.</p>
@@ -430,15 +430,15 @@
         </div>
       </div>
       <div class="blog-card">
-        <div class="blog-thumb" style="background:#eafaf1;">ðŸ“±</div>
+        <div class="blog-thumb" style="background:#eafaf1;">📱</div>
         <div class="blog-body">
           <h3>Exp 03: Responsive Design</h3>
-          <p>This very page! Media queries, flexbox, grid, hamburger menu â€“ all from scratch.</p>
+          <p>This very page! Media queries, flexbox, grid, hamburger menu – all from scratch.</p>
           <span class="blog-tag">Responsive</span>
         </div>
       </div>
       <div class="blog-card">
-        <div class="blog-thumb" style="background:#fdecea;">ðŸŸ¢</div>
+        <div class="blog-thumb" style="background:#fdecea;">🟢</div>
         <div class="blog-body">
           <h3>Exp 12: Node.js + Express + EJS</h3>
           <p>Server-side JS, routing, middleware, URL params, POST handling, EJS templates.</p>
@@ -446,7 +446,7 @@
         </div>
       </div>
       <div class="blog-card">
-        <div class="blog-thumb" style="background:#f4f6f7;">ðŸƒ</div>
+        <div class="blog-thumb" style="background:#f4f6f7;">🍃</div>
         <div class="blog-body">
           <h3>Exp 13A: MongoDB Auth</h3>
           <p>User registration and login system with Express, Mongoose, and bcrypt hashing.</p>
@@ -454,7 +454,7 @@
         </div>
       </div>
       <div class="blog-card">
-        <div class="blog-thumb" style="background:#f0f4ff;">ðŸ˜</div>
+        <div class="blog-thumb" style="background:#f0f4ff;">🐘</div>
         <div class="blog-body">
           <h3>Exp 14: PostgreSQL</h3>
           <p>Relational DB with SQL CRUD: students table, queries, and comparison with MongoDB.</p>
@@ -482,17 +482,17 @@
       <div class="contact-info">
         <h3>Get In Touch</h3>
         <p>Feel free to reach out for collaboration or queries regarding the Backend Development Lab.</p>
-        <div class="contact-item"><span class="ico">ðŸ“§</span><span>akshatpurohit13@gmail.com</span></div>
-        <div class="contact-item"><span class="ico">ðŸŽ“</span><span>UPES, Dehradun</span></div>
-        <div class="contact-item"><span class="ico">ðŸ™</span><a href="https://github.com/Akshzzt" target="_blank">github.com/Akshzzt</a></div>
-        <div class="contact-item"><span class="ico">ðŸ’»</span><span>Backend Development, 2026</span></div>
+        <div class="contact-item"><span class="ico">📧</span><span>akshatpurohit13@gmail.com</span></div>
+        <div class="contact-item"><span class="ico">🎓</span><span>UPES, Dehradun</span></div>
+        <div class="contact-item"><span class="ico">🐙</span><a href="https://github.com/Akshzzt" target="_blank">github.com/Akshzzt</a></div>
+        <div class="contact-item"><span class="ico">💻</span><span>Backend Development, 2026</span></div>
       </div>
       <form class="contact-form" onsubmit="event.preventDefault(); alert('Form submitted! (demo)');">
         <input type="text"  name="name"    placeholder="Your Name"    required>
         <input type="email" name="email"   placeholder="Your Email"   required>
         <input type="text"  name="subject" placeholder="Subject">
-        <textarea name="message" rows="5"  placeholder="Your messageâ€¦" required></textarea>
-        <button type="submit" class="btn">Send Message ðŸ“¨</button>
+        <textarea name="message" rows="5"  placeholder="Your message…" required></textarea>
+        <button type="submit" class="btn">Send Message 📨</button>
       </form>
     </div>
   </div>
@@ -503,16 +503,16 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-col">
-        <h4>ðŸš€ BackendLab</h4>
+        <h4>🚀 BackendLab</h4>
         <p>Backend Development Lab experiments by Akshat Purohit, UPES 2026.</p>
       </div>
       <div class="footer-col">
         <h4>Experiments</h4>
         <ul>
-          <li><a href="../Exp01-HTML5/index.html">Exp 01 â€“ HTML5</a></li>
-          <li><a href="../Exp02-CSS/index.html">Exp 02 â€“ CSS</a></li>
-          <li><a href="#">Exp 03 â€“ Responsive</a></li>
-          <li><a href="../Exp12-NodeJS-Express-EJS/README.md">Exp 12 â€“ Node.js</a></li>
+          <li><a href="../Exp01-HTML5/index.html">Exp 01 – HTML5</a></li>
+          <li><a href="../Exp02-CSS/index.html">Exp 02 – CSS</a></li>
+          <li><a href="#">Exp 03 – Responsive</a></li>
+          <li><a href="../Exp12-NodeJS-Express-EJS/README.md">Exp 12 – Node.js</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -526,13 +526,13 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2026 Akshat Purohit â€“ Experiment 3: Responsive Design | Backend Dev Lab | UPES</p>
+      <p>&copy; 2026 Akshat Purohit – Experiment 3: Responsive Design | Backend Dev Lab | UPES</p>
     </div>
   </div>
 </footer>
 
 <!-- Scroll-to-top -->
-<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">â†‘</button>
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
 
 <script>
   // Hamburger toggle

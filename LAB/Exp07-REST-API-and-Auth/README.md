@@ -1,4 +1,4 @@
-﻿# Exp 07 & 08 â€“ RESTful API and JWT Authentication
+# Exp 07 & 08 – RESTful API and JWT Authentication
 
 This experiment combines a complete RESTful CRUD API with JSON Web Token (JWT) based authentication in a unified Express service.
 
@@ -35,9 +35,9 @@ This experiment combines a complete RESTful CRUD API with JSON Web Token (JWT) b
 ## Source Files
 ```
 Exp07-REST-API-and-Auth/
-â”œâ”€â”€ server.js        # Server logic, routes, and auth middleware
-â”œâ”€â”€ package.json     # Project configuration and dependencies
-â””â”€â”€ .env.example     # Template for environment variables
+├── server.js        # Server logic, routes, and auth middleware
+├── package.json     # Project configuration and dependencies
+└── .env.example     # Template for environment variables
 ```
 
 ## How to Run

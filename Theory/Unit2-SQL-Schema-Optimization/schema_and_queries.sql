@@ -1,4 +1,4 @@
-﻿-- Unit 2: Database Schema Design, Normalization (3NF), CRUD and Query Optimization
+-- Unit 2: Database Schema Design, Normalization (3NF), CRUD and Query Optimization
 -- Covers Lectures L13, L14A, L14B, L15, L16, L17
 
 DROP TABLE IF EXISTS enrollments CASCADE;

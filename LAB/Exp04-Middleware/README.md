@@ -1,4 +1,4 @@
-﻿# Exp 04 â€“ Express Middleware
+# Exp 04 – Express Middleware
 
 ## Summary
 Demonstrates how request-processing pipelines function in Express.js. This experiment implements a request logger, built-in body parsers, static asset delivery, a custom header-based authentication guard, a 404 route handler, and a centralized error handling middleware.

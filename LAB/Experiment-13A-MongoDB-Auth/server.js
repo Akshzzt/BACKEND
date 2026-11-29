@@ -1,12 +1,12 @@
-﻿// ============================================================
-// Experiment 13A â€“ MongoDB, Mongoose & Express
+// ============================================================
+// Experiment 13A – MongoDB, Mongoose & Express
 //                  User Registration & Login System
 // Akshat Purohit | Backend Development Lab | UPES 2026
 // ============================================================
 // Prerequisites:
-//   â€¢ MongoDB running locally: mongod
-//   â€¢ npm install
-//   â€¢ npm run dev
+//   • MongoDB running locally: mongod
+//   • npm install
+//   • npm run dev
 //
 // MongoDB: mongodb://localhost:27017/userdb
 // Server : http://localhost:4000
@@ -20,7 +20,7 @@ const session        = require('express-session');
 const app  = express();
 const PORT = 4000;
 
-// â”€â”€â”€ MIDDLEWARE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── MIDDLEWARE ───────────────────────────────────────────────
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(session({
@@ -30,7 +30,7 @@ app.use(session({
   cookie:            { maxAge: 1000 * 60 * 30 } // 30 min
 }));
 
-// â”€â”€â”€ CSS (inline for simplicity â€“ no external file needed) â”€â”€â”€â”€
+// ─── CSS (inline for simplicity – no external file needed) ────
 const CSS = `
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
@@ -71,10 +71,10 @@ const CSS = `
   </style>
 `;
 
-// â”€â”€â”€ NAVBAR helper â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── NAVBAR helper ────────────────────────────────────────────
 const navbar = (req) => `
   <nav>
-    <strong>ðŸƒ Exp 13A â€“ MongoDB Auth</strong>
+    <strong>🍃 Exp 13A – MongoDB Auth</strong>
     <a href="/">Home</a>
     <a href="/register">Register</a>
     <a href="/login">Login</a>
@@ -83,16 +83,16 @@ const navbar = (req) => `
   </nav>
 `;
 
-// â”€â”€â”€ CONNECT TO MONGODB â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── CONNECT TO MONGODB ───────────────────────────────────────
 const DB_URL = 'mongodb://localhost:27017/userdb';
 
 mongoose.connect(DB_URL)
-  .then(() => console.log('âœ… Connected to MongoDB: ' + DB_URL))
-  .catch(err  => console.error('âŒ MongoDB connection error:', err.message));
+  .then(() => console.log('✅ Connected to MongoDB: ' + DB_URL))
+  .catch(err  => console.error('❌ MongoDB connection error:', err.message));
 
 mongoose.connection.on('error', err => console.error('MongoDB error:', err));
 
-// â”€â”€â”€ USER SCHEMA & MODEL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── USER SCHEMA & MODEL ──────────────────────────────────────
 const userSchema = new mongoose.Schema({
   username:  { type: String, required: true, unique: true, trim: true, minlength: 3 },
   email:     { type: String, required: true, unique: true, trim: true, lowercase: true },
@@ -107,7 +107,7 @@ userSchema.methods.comparePassword = async function(plainPassword) {
 
 const User = mongoose.model('User', userSchema);
 
-// â”€â”€â”€ AUTH MIDDLEWARE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── AUTH MIDDLEWARE ──────────────────────────────────────────
 const requireAuth = (req, res, next) => {
   if (!req.session.user) {
     return res.redirect('/login?msg=Please+login+first');
@@ -115,7 +115,7 @@ const requireAuth = (req, res, next) => {
   next();
 };
 
-// â”€â”€â”€ ROUTES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── ROUTES ───────────────────────────────────────────────────
 
 // HOME
 app.get('/', (req, res) => {
@@ -123,24 +123,24 @@ app.get('/', (req, res) => {
     ${navbar(req)}
     <div class="container">
       <div class="card">
-        <h1>ðŸƒ Experiment 13A</h1>
+        <h1>🍃 Experiment 13A</h1>
         <h2>MongoDB + Mongoose + Express User Auth</h2>
         <p>This app demonstrates a complete <strong>User Registration & Login System</strong> using:</p>
         <ul style="margin:12px 0 12px 24px;line-height:2;">
-          <li><strong>Express.js</strong> â€“ Web framework & routing</li>
-          <li><strong>Mongoose</strong> â€“ MongoDB ODM (Schema, Model, Validation)</li>
-          <li><strong>bcryptjs</strong> â€“ Password hashing (never store plain passwords!)</li>
-          <li><strong>express-session</strong> â€“ Session management for login state</li>
-          <li><strong>MongoDB</strong> â€“ NoSQL Document database at <code>${DB_URL}</code></li>
+          <li><strong>Express.js</strong> – Web framework & routing</li>
+          <li><strong>Mongoose</strong> – MongoDB ODM (Schema, Model, Validation)</li>
+          <li><strong>bcryptjs</strong> – Password hashing (never store plain passwords!)</li>
+          <li><strong>express-session</strong> – Session management for login state</li>
+          <li><strong>MongoDB</strong> – NoSQL Document database at <code>${DB_URL}</code></li>
         </ul>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
-          <a href="/register" class="btn" style="display:inline-block;">ðŸ“ Register</a>
-          <a href="/login"    class="btn green" style="display:inline-block;">ðŸ”‘ Login</a>
-          <a href="/users"    class="btn" style="display:inline-block;background:#9b59b6;">ðŸ‘¥ All Users</a>
+          <a href="/register" class="btn" style="display:inline-block;">📝 Register</a>
+          <a href="/login"    class="btn green" style="display:inline-block;">🔑 Login</a>
+          <a href="/users"    class="btn" style="display:inline-block;background:#9b59b6;">👥 All Users</a>
         </div>
       </div>
       <div class="card">
-        <h2>ðŸ“‹ Available Endpoints</h2>
+        <h2>📋 Available Endpoints</h2>
         <table>
           <thead><tr><th>Method</th><th>Route</th><th>Description</th></tr></thead>
           <tbody>
@@ -149,7 +149,7 @@ app.get('/', (req, res) => {
             <tr><td><span class="badge">POST</span></td><td><code>/register</code></td><td>Create new user (bcrypt hash)</td></tr>
             <tr><td><span class="badge green">GET</span></td><td><code>/login</code></td><td>Login form</td></tr>
             <tr><td><span class="badge">POST</span></td><td><code>/login</code></td><td>Verify credentials, set session</td></tr>
-            <tr><td><span class="badge green">GET</span></td><td><code>/dashboard</code></td><td>Protected â€“ requires login</td></tr>
+            <tr><td><span class="badge green">GET</span></td><td><code>/dashboard</code></td><td>Protected – requires login</td></tr>
             <tr><td><span class="badge green">GET</span></td><td><code>/logout</code></td><td>Destroy session</td></tr>
             <tr><td><span class="badge green">GET</span></td><td><code>/users</code></td><td>List all users (no passwords)</td></tr>
             <tr><td><span class="badge red">DELETE</span></td><td><code>/users/:id</code></td><td>Delete user by ID</td></tr>
@@ -157,19 +157,19 @@ app.get('/', (req, res) => {
         </table>
       </div>
     </div>
-    <footer>&copy; 2026 Akshat Purohit â€“ Exp 13A: MongoDB Auth | Backend Dev Lab</footer>
+    <footer>&copy; 2026 Akshat Purohit – Exp 13A: MongoDB Auth | Backend Dev Lab</footer>
   </body></html>`);
 });
 
-// REGISTER â€“ GET
+// REGISTER – GET
 app.get('/register', (req, res) => {
   const msg = req.query.msg || '';
   res.send(`<!DOCTYPE html><html><head><title>Register</title>${CSS}</head><body>
     ${navbar(req)}
     <div class="container">
       <div class="card">
-        <h2>ðŸ“ User Registration</h2>
-        ${msg ? `<div class="alert alert-error">âŒ ${msg}</div>` : ''}
+        <h2>📝 User Registration</h2>
+        ${msg ? `<div class="alert alert-error">❌ ${msg}</div>` : ''}
         <form action="/register" method="POST">
           <label for="username">Username</label>
           <input type="text" id="username" name="username" placeholder="Min 3 characters" required>
@@ -184,21 +184,21 @@ app.get('/register', (req, res) => {
         <p style="margin-top:16px;">Already have an account? <a href="/login">Login here</a></p>
       </div>
       <div class="card">
-        <h2>ðŸ” Password Hashing</h2>
+        <h2>🔐 Password Hashing</h2>
         <pre>// bcryptjs: hash password before saving
 const saltRounds = 10;
 const hash = await bcrypt.hash(plainPassword, saltRounds);
-// Store hash â€” never the plain password!
+// Store hash — never the plain password!
 
 // Compare on login:
 const match = await bcrypt.compare(plain, hash);</pre>
       </div>
     </div>
-    <footer>&copy; 2026 Akshat Purohit â€“ Exp 13A</footer>
+    <footer>&copy; 2026 Akshat Purohit – Exp 13A</footer>
   </body></html>`);
 });
 
-// REGISTER â€“ POST
+// REGISTER – POST
 app.post('/register', async (req, res) => {
   try {
     const { username, email, password, confirmPassword } = req.body;
@@ -228,7 +228,7 @@ app.post('/register', async (req, res) => {
     const newUser = new User({ username, email, password: passwordHash });
     await newUser.save();
 
-    console.log(`âœ… New user registered: ${username} (${email})`);
+    console.log(`✅ New user registered: ${username} (${email})`);
     res.redirect('/login?msg=Registration+successful!+Please+login.');
 
   } catch (err) {
@@ -237,7 +237,7 @@ app.post('/register', async (req, res) => {
   }
 });
 
-// LOGIN â€“ GET
+// LOGIN – GET
 app.get('/login', (req, res) => {
   const msg     = req.query.msg || '';
   const isError = !msg.toLowerCase().includes('success');
@@ -245,8 +245,8 @@ app.get('/login', (req, res) => {
     ${navbar(req)}
     <div class="container">
       <div class="card">
-        <h2>ðŸ”‘ User Login</h2>
-        ${msg ? `<div class="alert ${isError ? 'alert-error' : 'alert-success'}">${isError ? 'âŒ' : 'âœ…'} ${msg}</div>` : ''}
+        <h2>🔑 User Login</h2>
+        ${msg ? `<div class="alert ${isError ? 'alert-error' : 'alert-success'}">${isError ? '❌' : '✅'} ${msg}</div>` : ''}
         <form action="/login" method="POST">
           <label for="email">Email</label>
           <input type="email" id="email" name="email" placeholder="you@example.com" required>
@@ -257,11 +257,11 @@ app.get('/login', (req, res) => {
         <p style="margin-top:16px;">No account? <a href="/register">Register here</a></p>
       </div>
     </div>
-    <footer>&copy; 2026 Akshat Purohit â€“ Exp 13A</footer>
+    <footer>&copy; 2026 Akshat Purohit – Exp 13A</footer>
   </body></html>`);
 });
 
-// LOGIN â€“ POST
+// LOGIN – POST
 app.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -275,7 +275,7 @@ app.post('/login', async (req, res) => {
 
     // Set session
     req.session.user = { id: user._id, username: user.username, email: user.email };
-    console.log(`âœ… User logged in: ${user.username}`);
+    console.log(`✅ User logged in: ${user.username}`);
     res.redirect('/dashboard');
 
   } catch (err) {
@@ -284,15 +284,15 @@ app.post('/login', async (req, res) => {
   }
 });
 
-// DASHBOARD â€“ protected
+// DASHBOARD – protected
 app.get('/dashboard', requireAuth, (req, res) => {
   const u = req.session.user;
   res.send(`<!DOCTYPE html><html><head><title>Dashboard</title>${CSS}</head><body>
     ${navbar(req)}
     <div class="container">
       <div class="card">
-        <h2>ðŸ  Dashboard</h2>
-        <div class="alert alert-success">âœ… Welcome, <strong>${u.username}</strong>! You are logged in.</div>
+        <h2>🏠 Dashboard</h2>
+        <div class="alert alert-success">✅ Welcome, <strong>${u.username}</strong>! You are logged in.</div>
         <table>
           <thead><tr><th>Field</th><th>Value</th></tr></thead>
           <tbody>
@@ -302,10 +302,10 @@ app.get('/dashboard', requireAuth, (req, res) => {
             <tr><td>Session Active</td><td><span class="badge green">Yes</span></td></tr>
           </tbody>
         </table>
-        <a href="/logout" class="btn red" style="display:inline-block;margin-top:16px;">ðŸšª Logout</a>
+        <a href="/logout" class="btn red" style="display:inline-block;margin-top:16px;">🚪 Logout</a>
       </div>
     </div>
-    <footer>&copy; 2026 Akshat Purohit â€“ Exp 13A</footer>
+    <footer>&copy; 2026 Akshat Purohit – Exp 13A</footer>
   </body></html>`);
 });
 
@@ -314,7 +314,7 @@ app.get('/logout', (req, res) => {
   req.session.destroy(() => res.redirect('/login?msg=Logged+out+successfully.'));
 });
 
-// ALL USERS â€“ list (passwords hidden)
+// ALL USERS – list (passwords hidden)
 app.get('/users', async (req, res) => {
   try {
     const users = await User.find({}, '-password').sort({ createdAt: -1 });
@@ -337,8 +337,8 @@ app.get('/users', async (req, res) => {
       ${navbar(req)}
       <div class="container">
         <div class="card">
-          <h2>ðŸ‘¥ All Users (passwords hidden)</h2>
-          <p>Query: <code>User.find({}, '-password')</code> â€” excludes the password field.</p>
+          <h2>👥 All Users (passwords hidden)</h2>
+          <p>Query: <code>User.find({}, '-password')</code> — excludes the password field.</p>
           <p>Total: <strong>${users.length}</strong> user(s)</p>
           <table>
             <thead><tr><th>MongoDB _id</th><th>Username</th><th>Email</th><th>Created</th><th>Action</th></tr></thead>
@@ -346,7 +346,7 @@ app.get('/users', async (req, res) => {
           </table>
         </div>
       </div>
-      <footer>&copy; 2026 Akshat Purohit â€“ Exp 13A</footer>
+      <footer>&copy; 2026 Akshat Purohit – Exp 13A</footer>
     </body></html>`);
 
   } catch (err) {
@@ -366,16 +366,16 @@ app.post('/users/:id', async (req, res) => {
 
 // 404
 app.use((req, res) => {
-  res.status(404).send(`<h2>404 â€“ Not Found</h2><a href="/">â† Home</a>`);
+  res.status(404).send(`<h2>404 – Not Found</h2><a href="/">← Home</a>`);
 });
 
 // START
 app.listen(PORT, () => {
-  console.log('â•”â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•—');
-  console.log(`â•‘  Exp 13A â€“ MongoDB Auth Server Running        â•‘`);
-  console.log(`â•‘  URL:     http://localhost:${PORT}              â•‘`);
-  console.log(`â•‘  MongoDB: ${DB_URL}  â•‘`);
-  console.log('â•šâ•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•');
+  console.log('╔══════════════════════════════════════════════╗');
+  console.log(`║  Exp 13A – MongoDB Auth Server Running        ║`);
+  console.log(`║  URL:     http://localhost:${PORT}              ║`);
+  console.log(`║  MongoDB: ${DB_URL}  ║`);
+  console.log('╚══════════════════════════════════════════════╝');
 });
 
 module.exports = app;

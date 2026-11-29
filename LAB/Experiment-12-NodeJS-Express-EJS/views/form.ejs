@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,20 +7,20 @@
 </head>
 <body>
 <nav class="navbar">
-  <a href="/">â† Home</a>
-  <strong>ðŸ“ POST Form Demo</strong>
+  <a href="/">← Home</a>
+  <strong>📝 POST Form Demo</strong>
 </nav>
 <div class="container">
   <div class="card">
-    <h2>ðŸ“ HTML Form â€“ POST Request Handling</h2>
+    <h2>📝 HTML Form – POST Request Handling</h2>
     <p>Fill in the form and submit. Express reads <code>req.body</code> using <code>express.urlencoded()</code> middleware.</p>
 
     <% if (error) { %>
-      <div class="alert-error" style="margin-bottom:16px;">âŒ <%= error %></div>
+      <div class="alert-error" style="margin-bottom:16px;">❌ <%= error %></div>
     <% } %>
     <% if (result) { %>
       <div class="alert-success" style="margin-bottom:16px;">
-        âœ… <strong>Form submitted successfully!</strong><br>
+        ✅ <strong>Form submitted successfully!</strong><br>
         Name: <strong><%= result.name %></strong> |
         Email: <strong><%= result.email %></strong> |
         Age: <strong><%= result.age %></strong> |
@@ -52,7 +52,7 @@
   </div>
 
   <div class="card">
-    <h2>ðŸ’¡ How POST Works in Express</h2>
+    <h2>💡 How POST Works in Express</h2>
     <pre>
 // Middleware to parse form data
 app.use(express.urlencoded({ extended: true }));
@@ -65,6 +65,6 @@ app.post('/form', (req, res) => {
     </pre>
   </div>
 </div>
-<footer>&copy; 2026 Akshat Purohit â€“ Exp 12</footer>
+<footer>&copy; 2026 Akshat Purohit – Exp 12</footer>
 </body>
 </html>

@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const path = require('path');
 const app = express();
 const PORT = 3005;
@@ -21,7 +21,7 @@ const students = [
 ];
 
 // Routes
-app.get('/', (req, res) => res.render('index', { title: 'Exp05 â€“ EJS Templating' }));
+app.get('/', (req, res) => res.render('index', { title: 'Exp05 – EJS Templating' }));
 
 app.get('/students', (req, res) => {
   res.render('students', { title: 'Student List', students });

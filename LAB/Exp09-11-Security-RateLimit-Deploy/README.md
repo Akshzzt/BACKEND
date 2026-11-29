@@ -1,4 +1,4 @@
-﻿# Exp 09, 10 & 11 â€“ Security, Rate Limiting and Deployment
+# Exp 09, 10 & 11 – Security, Rate Limiting and Deployment
 
 This project brings together three production-oriented backend concepts into a single Express application.
 
@@ -13,11 +13,11 @@ This project brings together three production-oriented backend concepts into a s
 ## Directory Structure
 ```
 Exp09-11-Security-RateLimit-Deploy/
-â”œâ”€â”€ server.js           # Express application with security and rate-limiting rules
-â”œâ”€â”€ package.json        # Dependencies and scripts
-â”œâ”€â”€ .env.example        # Environment variable template
-â”œâ”€â”€ Dockerfile          # Multi-stage production container image definition
-â””â”€â”€ docker-compose.yml  # Compose file managing the API and MongoDB services
+├── server.js           # Express application with security and rate-limiting rules
+├── package.json        # Dependencies and scripts
+├── .env.example        # Environment variable template
+├── Dockerfile          # Multi-stage production container image definition
+└── docker-compose.yml  # Compose file managing the API and MongoDB services
 ```
 
 ## Running Locally
